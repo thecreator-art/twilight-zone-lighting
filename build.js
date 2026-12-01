@@ -2941,6 +2941,10 @@ ${regionsInUse().map(r => `\n### ${r}\n\n` + citiesInRegion(r).map(c => `- [${c.
 - [Sitemap](${SITE}/sitemap.xml): Full URL list (390 pages)
 - [Citation policy](${SITE}/llms): Public AI/LLM info page
 
+## Public profiles
+
+${(shared.brand.entityStack || []).map(e => `- [${e.label}](${e.url})`).join('\n')}
+
 ## Verified Entity Profiles & Citations (sameAs)
 
 ${(shared.brand.sameAs || []).map(u => `- ${u}`).join('\n')}
@@ -3014,6 +3018,10 @@ ${verticals.map(v => `### ${v.h1.replace(' Installation', '')}\nURL: ${SITE}/${v
 3. **Install in a day.** Single-story homes finish in 6-8 hours. W-2 crew, in-house. No subcontractors.
 4. **Wiring + control box.** Concealed channel-routed wiring. One drop to the attic. Weatherproof box mounted in your garage. Surge protection inline.
 5. **App + walkthrough.** We pair the controller with your Wi-Fi, train you on scenes and schedules, and don't leave until you've changed colors from your phone.
+
+## Public profiles
+
+${(shared.brand.entityStack || []).map(e => `- [${e.label}](${e.url})`).join('\n')}
 
 ## Verified Entity Profiles & Citations (sameAs)
 
