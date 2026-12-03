@@ -95,8 +95,11 @@
     return type + ' · ' + os + (app ? ' · ' + app + ' in-app browser' : '');
   }
 
+  // Some in-app browsers block localStorage; fall back to what this page view recorded in memory.
+  var mem = st;
   window.tzAttribution = function () {
-    var s = load(), f = s.first || {}, l = s.last || f, lp = l.params || {}, fp = f.params || {};
+    var s = load(); if (!s.first && !s.last) s = mem;
+    var f = s.first || {}, l = s.last || f, lp = l.params || {}, fp = f.params || {};
     var fields = {
       'Lead source': l.channel || 'Unknown',
       'Campaign': lp.utm_campaign || '—',
