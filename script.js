@@ -788,39 +788,22 @@ function fireConfetti() {
   let stories = 1;
 
   function calc() {
+    // Client pricing: $38 per linear foot installed, 100 ft minimum. Stories, zones and
+    // add-on checkboxes help the on-site quote but do not change the per-foot price.
+    const PER_FT = 38, MIN_FT = 100;
     const feet = Number(range.value);
     const zones = Number(zonesRange.value);
-    const landscape = landscapeChk.checked ? 800 : 0;
-    const music = musicChk.checked ? 300 : 0;
-
-    // Base cost: $32/ft single-story, $42/ft two-story, $55/ft estate
-    const perFoot = stories === 1 ? 32 : stories === 2 ? 42 : 55;
-    const baseFromFeet = feet * perFoot;
-
-    // Zone multiplier
-    const zoneAdd = (zones - 1) * 180;
-
-    // Subtotal
-    const sub = baseFromFeet + zoneAdd + landscape + music;
-
-    // Floor at $950 (Starter minimum) — small homes still get the Starter price
-    const low = Math.max(950, Math.round(sub / 50) * 50);
-    const high = Math.max(low + 250, Math.round(sub * 1.18 / 50) * 50);
+    const billed = Math.max(feet, MIN_FT);
+    const price = billed * PER_FT;
 
     feetEl.textContent = feet + ' ft';
     zonesEl.textContent = zones;
-    priceEl.textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+    priceEl.textContent = `$${price.toLocaleString()}`;
 
-    // Monthly: 12-month 0% APR on the low end
-    const monthly = Math.round(low / 12);
-    monthlyEl.textContent = `$${monthly}/mo`;
+    // 12 months at 0% APR on approved credit
+    monthlyEl.textContent = `$${Math.round(price / 12).toLocaleString()}/mo`;
 
-    // Tier label (check highest first)
-    let tier = 'Starter tier';
-    if (low >= 7500) tier = 'Estate tier';
-    else if (low >= 5800) tier = 'Premium tier';
-    else if (low >= 2800) tier = 'Standard tier';
-    tierEl.textContent = tier;
+    tierEl.textContent = feet < MIN_FT ? `${MIN_FT} ft minimum x $${PER_FT} per foot` : `${feet} ft x $${PER_FT} per foot`;
   }
 
   range.addEventListener('input', calc);

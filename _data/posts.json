@@ -398,7 +398,7 @@
         {
           "h": "When it pays back",
           "p": [
-            "If you currently pay an installer $850-$1,400/year to hang Christmas lights, permanent track breaks even between year 2 and year 3 and saves money every year after that.",
+            "If you currently pay an installer $850-$1,400/year to hang Christmas lights, a 100 ft permanent install at $3,800 breaks even somewhere between year 3 and year 5 and saves money every year after that.",
             "If you also use the system year-round (warm-white architectural mode, Halloween, July 4, game day), the value is bigger than the Christmas math alone."
           ]
         },
@@ -530,13 +530,13 @@
         {
           "h": "The 24-month rule of thumb",
           "p": [
-            "At Standard tier ($2,800), you need to either (a) recover most of it in resale, or (b) avoid 2+ years of seasonal-installer fees. If you do both, it works. If neither, it usually doesn't."
+            "At our 100 ft minimum ($3,800), you need to either (a) recover most of it in resale, or (b) avoid 3+ years of seasonal-installer fees. If you do both, it can work. If neither, it usually doesn't."
           ]
         },
         {
           "h": "When it still works",
           "p": [
-            "You currently pay $1,200+/year for a seasonal hang. You're going to enjoy it for 12-18 months, not pay it next year, and likely recover $800-$1,500 in faster-sale value. Net: roughly break-even-and you got a year of premium curb appeal."
+            "You currently pay $1,200+/year for a seasonal hang. You're going to enjoy it for 12-18 months, not pay it next year, and likely recover $800-$1,500 in faster-sale value. Net: you get back a good part of the cost, not all of it, and you got a year of curb appeal."
           ]
         },
         {
@@ -562,14 +562,14 @@
           "h": "Year-by-year",
           "p": [
             "Average Fresno seasonal install + takedown for a single-story home: $950-$1,250 per year (2024-2025 quotes). Two-story: $1,400-$2,200 per year.",
-            "Permanent Standard install: $2,800 once. Premium two-story: $5,800 once."
+            "Permanent install at $38 per foot: a single-story roofline of 100 to 150 ft is $3,800 to $5,700 once. A two-story of about 140 to 180 ft is $5,320 to $6,840 once."
           ]
         },
         {
           "h": "Five-year cumulative",
           "p": [
-            "Single-story seasonal: ~$5,500 over 5 years. Permanent Standard one-time: $2,800. Save: $2,700.",
-            "Two-story seasonal: ~$9,000 over 5 years. Permanent Premium: $5,800. Save: $3,200."
+            "Single-story seasonal: ~$5,500 over 5 years. Permanent one-time: $3,800 to $5,700. Roughly even at five years, ahead every year after.",
+            "Two-story seasonal: ~$9,000 over 5 years. Permanent one-time: $5,320 to $6,840. Ahead before year five."
           ]
         },
         {
@@ -595,20 +595,20 @@
           "h": "When Govee makes sense",
           "p": [
             "Single-story rancher with one accessible facade. You like ladder work. Budget under $700. Comfortable troubleshooting Wi-Fi setup yourself. You're okay with the cable being slightly visible during the day.",
-            "If all of that fits, Govee delivers most of the visual outcome at roughly 25% of the installed cost."
+            "If all of that fits, Govee delivers most of the visual outcome at a fraction of the installed cost."
           ]
         },
         {
           "h": "When pro install pays off",
           "p": [
             "Two-story home (ladder time matters and so does safety). Complex roofline. You want the track invisible by day. You want lifetime track warranty. You want one number to call when something goes wrong in year four. You want HOA spec sheets handled.",
-            "At that point the gap between Govee and a $2,800 pro Standard install gets small relative to the headache difference."
+            "At that point the price gap between Govee and a pro install (from $3,800 at our 100 ft minimum) matters less than the headache difference."
           ]
         },
         {
           "h": "What we hear from customers who switched",
           "p": [
-            "Roughly 1 in 6 calls we get is from a homeowner who installed Govee themselves, liked the idea, hated the visible cable + clip-on look, and wants the pro version. We honor a $200 credit toward a Standard install if you can show us the Govee receipt."
+            "Roughly 1 in 6 calls we get is from a homeowner who installed Govee themselves, liked the idea, hated the visible cable + clip-on look, and wants the pro version. We honor a $200 credit toward an install if you can show us the Govee receipt."
           ]
         }
       ],
@@ -620,28 +620,28 @@
       "kicker": "Budget",
       "h1": "Permanent Lights on a Small Budget: What to Prioritize",
       "title": "Permanent Outdoor Lights on a Budget | Smart Prioritization",
-      "desc": "How to get the most permanent outdoor lighting impact for the smallest budget-Starter tier, partial coverage, financing strategies.",
+      "desc": "How to get the most permanent outdoor lighting impact for the smallest budget: start at the 100 ft minimum, cover the front first, finance the rest.",
       "kw": "permanent lights budget",
-      "lead": "Under $1,500 budget? Here's how to get 80% of the visual impact for 30% of the full-house cost.",
+      "lead": "Working with a tighter budget? Put the first 100 ft where people actually see it.",
       "body": [
         {
           "h": "Front facade only",
           "p": [
             "The roofline visible from the curb is what your neighbors and the camera see. Skip the back. Skip the sides if they're not visible from the street.",
-            "A single-facade Starter install runs $950-$1,400 depending on linear feet. That's roughly 30 ft of track on the most visible 30 ft of your house."
+            "Our minimum is 100 ft at $38 per foot, so $3,800. On many homes that covers the roofline you see from the street."
           ]
         },
         {
           "h": "Add zones later",
           "p": [
             "The control box we install handles up to 4 zones. If you start with the front this year, we can add a side or the back next year as a separate small project. Same controller, same app, no rework-just additional track.",
-            "We hold the wiring spec for your house on file. Year-2 add-on jobs cost about 60% of what they would have if quoted from scratch."
+            "We hold the wiring spec for your house on file, so an add-on later is just more track at $38 per foot."
           ]
         },
         {
           "h": "Financing the whole thing",
           "p": [
-            "Or: $0 down, 0% APR, 12 months. Standard Tier ($2,800) at $233/month-typically less than people pay for streaming services. Soft credit pull, decision in 60 seconds."
+            "Or: $0 down, 0% APR for 12 months on approved credit. Soft credit pull, decision in 60 seconds."
           ]
         }
       ],
@@ -665,13 +665,13 @@
             "Active HOA litigation-get it resolved before adding visible exterior changes.",
             "Stucco-only with no soffit AND complex multi-roofline-install is more expensive and result is less clean.",
             "Renting and you don't have written landlord buy-in.",
-            "Total budget below $700 and seasonal-installer fees aren't a factor-buy a Govee kit and try it."
+            "Total budget well under our $3,800 minimum and seasonal-installer fees aren't a factor-buy a Govee kit and try it."
           ]
         },
         {
           "h": "What we tell people in those cases",
           "p": [
-            "Bookmark us. Call when the situation changes. We'll honor whatever pricing tier you got quoted within 18 months of the original quote-no escalation games."
+            "Bookmark us. Call when the situation changes. We'll honor the price you got quoted within 18 months of the original quote-no escalation games."
           ]
         }
       ],
@@ -697,7 +697,7 @@
         {
           "h": "What that means for you",
           "p": [
-            "A $2,800 install today is roughly $3,000-$3,150 at the same scope in 2027. That's also $1,200-$2,400 in seasonal-installer fees you paid in the meantime if that was your alternative.",
+            "Today a 100 ft install is $3,800 ($38 per foot). Waiting a year doesn't make it cheaper, and you'd likely pay $1,200-$2,400 in seasonal-installer fees in the meantime if that was your alternative.",
             "There's no version of waiting that comes out ahead unless you simply don't want the system at all."
           ]
         },
@@ -723,21 +723,21 @@
         {
           "h": "Front facade only",
           "p": [
-            "~30 ft of track. Single zone. $950-$1,250 typical. This is the Starter package.",
+            "Front roofline only. Single zone. Short runs are billed at our 100 ft minimum, $3,800.",
             "Visible from the street; back of the house is dark."
           ]
         },
         {
           "h": "Front + sides (single story)",
           "p": [
-            "~80 linear ft. Most popular for 2,400 sq ft single-story. $2,400-$3,200 typical. Standard tier.",
+            "~80 linear ft. Most popular for 2,400 sq ft single-story. Falls under our 100 ft minimum, $3,800.",
             "Full curb appeal, plus side-yard outline if visible from the street."
           ]
         },
         {
           "h": "Full perimeter (two-story)",
           "p": [
-            "~140-180 ft. Premium tier. $5,400-$7,200 typical for 2,400 sq ft two-story.",
+            "~140-180 ft. At $38 per foot that's $5,320 to $6,840 for a 2,400 sq ft two-story.",
             "Adds an estate-home look. Same hardware, more linear feet, more ladder time."
           ]
         }
@@ -757,8 +757,8 @@
         {
           "h": "The band",
           "p": [
-            "Two-story Clovis homes (2,200-2,800 sq ft) typically land $5,400-$7,800 installed. That's Premium tier with full perimeter.",
-            "Larger Loma Vista or Harlan Ranch estates: $7,500-$10,500."
+            "Two-story Clovis homes (2,200-2,800 sq ft) usually run about 140 to 180 ft for a full perimeter. At $38 per foot that's $5,320 to $6,840 installed.",
+            "Larger Loma Vista or Harlan Ranch homes have more roofline, priced the same way: $38 per foot. 250 ft is $9,500, 300 ft is $11,400."
           ]
         },
         {
@@ -771,7 +771,7 @@
         {
           "h": "Financing this",
           "p": [
-            "At $6,000 average, $0 down, 0% APR, 12 months works out to $500/month. Soft credit pull. Decision in 60 seconds."
+            "$0 down, 0% APR for 12 months on approved credit. Soft credit pull. Decision in 60 seconds."
           ]
         }
       ],
@@ -791,7 +791,7 @@
           "h": "The mechanics",
           "p": [
             "We partner with a third-party financing platform. Soft credit pull at quote time-no hit to your score. Approval decision in roughly 60 seconds. 12 months at 0% APR. $0 down.",
-            "Monthly payment is the install cost divided by 12. $2,800 Standard = $233/month. $5,800 Premium = $483/month."
+            "Monthly payment is the install cost divided by 12."
           ]
         },
         {
@@ -823,19 +823,19 @@
         {
           "h": "1. Linear feet of track",
           "p": [
-            "By far the biggest driver. Cost scales roughly linearly with feet-about $30-$60 per installed foot depending on tier and access."
+            "By far the biggest driver. We charge $38 per installed foot with a 100 ft minimum, so the footage sets the price."
           ]
         },
         {
           "h": "2. Number of stories",
           "p": [
-            "Two-story homes are 30-40% more than equivalent single-story for the same linear feet. It's all ladder time and crew safety."
+            "Two-story homes usually have more roofline to cover, so more feet of track."
           ]
         },
         {
           "h": "3. Roofline complexity",
           "p": [
-            "Simple Mediterranean rectangle: easy. Multiple gables, dormers, varied eave heights: each adds time. Estate-style multi-roofline can run 25% over a same-size simple roofline."
+            "Simple Mediterranean rectangle: easy. Multiple gables, dormers and varied eave heights add feet of track along each edge."
           ]
         },
         {
@@ -861,7 +861,7 @@
           "h": "The hardware gap",
           "p": [
             "Jellyfish RGBIC-RD runs roughly 10-15% more expensive at the manufacturer-to-dealer level than equivalent Trimlight. Higher pixel density, slightly newer chip generation.",
-            "At your end, that translates to roughly $200-$400 more on a Standard install-assuming both installers use comparable labor rates."
+            "At your end, that translates to roughly $200-$400 more on a typical install-assuming both installers use comparable labor rates."
           ]
         },
         {
@@ -892,14 +892,14 @@
         {
           "h": "If you're paying $900-$1,100/year",
           "p": [
-            "Five-year cumulative seasonal: $5,000. Permanent Standard: $2,800. Save: $2,200 over 5 years.",
+            "Five-year cumulative seasonal: $5,000. Permanent single-story, 100 to 150 ft: $3,800 to $5,700. Roughly even at five years, ahead after that.",
             "Plus you stop having anyone on your roof twice a year. Plus you get Halloween, July 4, game day, and warm-white year-round at no extra cost."
           ]
         },
         {
           "h": "If you're paying $1,400-$2,000/year (two-story)",
           "p": [
-            "Five-year seasonal: $8,500. Permanent Premium: $5,800. Save: $2,700.",
+            "Five-year seasonal: $8,500. Permanent two-story, about 140 to 180 ft: $5,320 to $6,840. Ahead before year five.",
             "Same other benefits."
           ]
         },
@@ -964,7 +964,7 @@
           "h": "What's negotiable",
           "p": [
             "Linear-feet pricing on the margin (5-10% on bigger jobs). Add-on services (zones, smart-home integration). Bundled multi-property deals. Timing (off-season install windows).",
-            "We'll usually flex 5% on Premium and Estate jobs and on multi-property HOA contracts. Hard to flex on Starter and Standard-margin is already tight."
+            "We'll usually flex 5% on large jobs and on multi-property HOA contracts. Hard to flex on jobs near the 100 ft minimum-margin is already tight."
           ]
         },
         {
@@ -976,7 +976,7 @@
         {
           "h": "How to actually save money",
           "p": [
-            "Off-season booking (February-May): we sometimes run 10-15% off Standard installs to fill crew schedules. Multi-property HOA: per-unit pricing drops 20-30%. Referral bonuses: $200 credit per referred install."
+            "Off-season booking (February-May): we sometimes run 10-15% off installs to fill crew schedules. Multi-property HOA: per-unit pricing drops 20-30%. Referral bonuses: $200 credit per referred install."
           ]
         }
       ],
@@ -995,7 +995,7 @@
         {
           "h": "February-May: best window",
           "p": [
-            "Crews have capacity. Weather is mild. Off-season pricing kicks in (sometimes 10-15% off Standard). System is fully tested before fall holiday rush."
+            "Crews have capacity. Weather is mild. Off-season pricing kicks in (sometimes 10-15% off). System is fully tested before fall holiday rush."
           ]
         },
         {
@@ -1007,7 +1007,7 @@
         {
           "h": "September-October: getting tight",
           "p": [
-            "The booking rush starts mid-September. By October 1 we're usually 3-4 weeks out. Standard pricing applies."
+            "The booking rush starts mid-September. By October 1 we're usually 3-4 weeks out. Regular pricing applies."
           ]
         },
         {
@@ -1661,8 +1661,8 @@
         {
           "h": "Realistic cost",
           "p": [
-            "Removal from old house: ~$400. New install on new house with old hardware where possible: ~$1,800. Total: ~$2,200.",
-            "New install from scratch: $2,800. Difference: $600. Most clients pick new install-fewer compromises, full warranty resets."
+            "Removal and reinstall depends on how much of the old hardware fits the new house, so we quote it after seeing both.",
+            "New install from scratch: $38 per foot, 100 ft minimum ($3,800). Most clients pick new install-fewer compromises, full warranty resets."
           ]
         },
         {
@@ -1734,8 +1734,8 @@
         {
           "h": "5-year cost reality",
           "p": [
-            "Govee Pro DIY: $500-$700 hardware + your time + 1-2 replacements over 5 years = roughly $1,200-$1,800 all-in. Jellyfish Standard installed: $2,800 once.",
-            "Govee wins year 1. Jellyfish wins year 4+. Depends on your timeline and how much you value 'set it and forget it.'"
+            "Govee Pro DIY: $500-$700 hardware + your time + 1-2 replacements over 5 years = roughly $1,200-$1,800 all-in. Jellyfish installed: $38 per foot, from $3,800 once.",
+            "Govee costs less. Jellyfish wins on the daytime look, weather rating and warranty. Depends on your timeline and how much you value 'set it and forget it.'"
           ]
         }
       ],
@@ -1792,19 +1792,19 @@
         {
           "h": "Single-story (2,000 sq ft)",
           "p": [
-            "Seasonal install + takedown 2026: $1,000. Repeat 5x with 4% annual increase: $5,420 cumulative. Permanent Standard one-time: $2,800. Save: $2,620."
+            "Seasonal install + takedown 2026: $1,000. Repeat 5x with 4% annual increase: $5,420 cumulative. Permanent one-time, 100 to 150 ft: $3,800 to $5,700."
           ]
         },
         {
           "h": "Two-story (2,500 sq ft)",
           "p": [
-            "Seasonal: $1,700/year, 4% annual: $9,210 cumulative. Permanent Premium: $5,800. Save: $3,410."
+            "Seasonal: $1,700/year, 4% annual: $9,210 cumulative. Permanent one-time, about 140 to 180 ft: $5,320 to $6,840."
           ]
         },
         {
           "h": "Three-story or estate (3,500+ sq ft)",
           "p": [
-            "Seasonal: $2,400/year, 4% annual: $13,000 cumulative. Permanent Estate: $7,500-$10,000. Save: $3,000-$5,500."
+            "Seasonal: $2,400/year, 4% annual: $13,000 cumulative. Permanent one-time at $38 per foot: 250 ft is $9,500, 300 ft is $11,400."
           ]
         }
       ],
@@ -1885,7 +1885,7 @@
         {
           "h": "What a handyman might charge",
           "p": [
-            "Labor only: $40-$70/hr. Total install on a Standard scope: $800-$1,400 labor + your hardware cost. Adds up close to a dealer's installed price once you account for time and bad cuts."
+            "Labor only: $40-$70/hr. Total install on a typical single-story scope: $800-$1,400 labor + your hardware cost. Adds up close to a dealer's installed price once you account for time and bad cuts."
           ]
         },
         {
@@ -1912,7 +1912,7 @@
       "title": "Permanent Lighting for Airbnb Hosts | ROI Math",
       "desc": "Why Airbnb and short-term rental hosts install permanent outdoor lighting-listing photos, guest experience, ROI math.",
       "kw": "permanent lights airbnb",
-      "lead": "We've installed for 14 Fresno-area STR hosts. Average payback: 11 months from booking lift alone.",
+      "lead": "We've installed for 14 Fresno-area STR hosts. Here's how the booking lift pays the system back.",
       "body": [
         {
           "h": "Listing-photo lift",
@@ -1930,7 +1930,7 @@
         {
           "h": "ROI math",
           "p": [
-            "$2,800 install. 8% rate lift on $250 ADR = $20/night × 200 booked nights = $4,000/year extra. Payback under 9 months."
+            "$3,800 install (100 ft minimum). 8% rate lift on $250 ADR = $20/night × 200 booked nights = $4,000/year extra. Payback under 12 months."
           ]
         }
       ],

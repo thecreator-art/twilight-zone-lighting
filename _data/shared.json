@@ -110,13 +110,31 @@
     ]
   },
   "pricing": {
-    "starterFrom": 950,
-    "standardFrom": 2800,
-    "premiumFrom": 5800,
-    "estateFrom": 7500,
-    "starterMonthly": 32,
-    "standardMonthly": 89,
-    "premiumMonthly": 169,
+    "perFoot": 38,
+    "minFeet": 100,
+    "from": 3800,
+    "examples": [
+      [
+        100,
+        3800
+      ],
+      [
+        150,
+        5700
+      ],
+      [
+        200,
+        7600
+      ],
+      [
+        250,
+        9500
+      ],
+      [
+        300,
+        11400
+      ]
+    ],
     "financingApr": 0,
     "financingMonths": 12
   },
@@ -131,7 +149,7 @@
     },
     {
       "title": "$0 down",
-      "desc": "From $89/month at 0% APR."
+      "desc": "0% APR for 12 months on approved credit."
     },
     {
       "title": "Locally installed",

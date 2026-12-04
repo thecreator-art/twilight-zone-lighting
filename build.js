@@ -11,6 +11,10 @@ const ROOT = __dirname;
 const DATA = p => JSON.parse(fs.readFileSync(path.join(ROOT, '_data', p), 'utf8'));
 
 const shared = DATA('shared.json');
+// Pricing: $38 per linear foot installed, 100 ft minimum (client pricing, Dec 2026).
+const PER_FT = shared.pricing.perFoot, MIN_FT = shared.pricing.minFeet, FROM = shared.pricing.from;
+const ftUsd = ft => '$' + (ft * PER_FT).toLocaleString('en-US');
+const PRICE_LINE = `$${PER_FT} per foot installed, ${MIN_FT} ft minimum`;
 // data files are { slug: {...}, slug: {...} } maps-flatten to arrays.
 const _citiesRaw = DATA('cities.json');
 const _servicesRaw = DATA('services.json');
@@ -204,7 +208,7 @@ const head = ({ title, desc, canonical, kw = '', ogImg = '/images/03-accent.jpg'
     url: SITE + '/',
     telephone: TEL,
     email: shared.brand.email,
-    priceRange: '$950 - $15000+',
+    priceRange: '$3,800+',
     foundingDate: shared.brand.founded,
     numberOfEmployees: shared.brand.employees,
     founder: { '@type': 'Person', name: 'Raphael Samarin', jobTitle: 'Owner & Qualifier (CA CSLB #1160266)' },
@@ -317,10 +321,10 @@ const headerHTML = (cur = '') => `
 <div class="ann-bar" role="banner">
   <div class="ann-track">
     <span><i class="ann-pulse"></i> BOOKING SPRING 2026-7 INSTALL SLOTS REMAIN</span>
-    <span><i class="ann-pulse"></i> 7-DAY REFUND · LIFETIME WARRANTY · STARTING AT <strong>$950</strong></span>
+    <span><i class="ann-pulse"></i> 7-DAY REFUND · LIFETIME WARRANTY · $38 PER FOOT INSTALLED · <strong>100 FT MINIMUM</strong></span>
     <span><i class="ann-pulse"></i> FRESNO · CLOVIS · SACRAMENTO · SAN JOSE · SAN FRANCISCO · OAKLAND · MODESTO · STOCKTON</span>
     <span aria-hidden="true"><i class="ann-pulse"></i> BOOKING SPRING 2026-7 INSTALL SLOTS REMAIN</span>
-    <span aria-hidden="true"><i class="ann-pulse"></i> 7-DAY REFUND · LIFETIME WARRANTY · STARTING AT <strong>$950</strong></span>
+    <span aria-hidden="true"><i class="ann-pulse"></i> 7-DAY REFUND · LIFETIME WARRANTY · $38 PER FOOT INSTALLED · <strong>100 FT MINIMUM</strong></span>
     <span aria-hidden="true"><i class="ann-pulse"></i> FRESNO · CLOVIS · SACRAMENTO · SAN JOSE · SAN FRANCISCO · OAKLAND · MODESTO · STOCKTON</span>
   </div>
 </div>
@@ -355,7 +359,7 @@ const footerHTML = () => `
         <a href="/" class="brand brand-light">
           <img class="brand-logo brand-logo-foot" src="/images/logo-600.png" alt="${esc(BRAND)}" width="240" height="160" loading="lazy" />
         </a>
-        <p>Fresno's authorized permanent outdoor lighting installer. Locally owned. 5-year warranty. From $950.</p>
+        <p>Fresno's authorized permanent outdoor lighting installer. Locally owned. 5-year warranty. $38 per foot installed, 100 ft minimum.</p>
         <address class="foot-nap">
           <strong>${esc(BRAND)}</strong><br />
           ${esc(shared.brand.address.street)}<br />
@@ -473,10 +477,10 @@ const localBusinessLD = (city) => ({
   '@id': `${SITE}/permanent-outdoor-lights-${city.slug}#localbusiness`,
   name: `${BRAND} - ${city.name}, CA`,
   legalName: 'Valley Wash Pros Inc',
-  description: `Licensed permanent outdoor LED lighting, permanent Christmas lights, and architectural accent lighting installer serving ${city.name}, CA (${(city.zips || []).slice(0, 5).join(', ')}). CA CSLB #1160266. From $950 ($30-$60/linear ft). 5-year warranty.`,
+  description: `Licensed permanent outdoor LED lighting, permanent Christmas lights, and architectural accent lighting installer serving ${city.name}, CA (${(city.zips || []).slice(0, 5).join(', ')}). CA CSLB #1160266. $38 per foot installed, 100 ft minimum. 5-year warranty.`,
   telephone: TEL,
   email: shared.brand.email,
-  priceRange: '$950 - $15000+',
+  priceRange: '$3,800+',
   url: `${SITE}/permanent-outdoor-lights-${city.slug}`,
   image: `${SITE}/images/03-accent.jpg`,
   sameAs: shared.brand.sameAs || [],
@@ -488,7 +492,7 @@ const localBusinessLD = (city) => ({
   aggregateRating: { '@type': 'AggregateRating', ratingValue: String(shared.brand.rating), reviewCount: String(shared.brand.reviews), bestRating: '5' },
   parentOrganization: { '@id': `${SITE}/#org` }
 });
-const pricingBenchmarkTableBlock = ({ cityName = 'Fresno, Clovis & Central California', serviceName = 'Permanent Outdoor LED Lighting', fromPrice = 950 } = {}) => `
+const pricingBenchmarkTableBlock = ({ cityName = 'Fresno, Clovis & Central California', serviceName = 'Permanent Outdoor LED Lighting', fromPrice = 3800 } = {}) => `
 <section class="container cost-section" aria-label="2026 Transparent Pricing and Scope Benchmarks">
   ${sectionHead({ eyebrow: '2026 Transparent Pricing & Scope Benchmarks', h2: `2026 ${serviceName} Cost & Per-Linear-Foot Price in`, em: `${cityName}`, intro: `Published 2026 installed pricing for genuine Jellyfish RGBIC-RD color-matched aluminum soffit track lighting by our licensed W-2 crew (CA CSLB #1160266, Valley Wash Pros Inc). Every quote includes on-site measurement, 3D HOA rendering, and $0 down 0% APR financing options.` })}
   <div class="compare-table-wrap">
@@ -497,45 +501,45 @@ const pricingBenchmarkTableBlock = ({ cityName = 'Fresno, Clovis & Central Calif
         <tr>
           <th scope="col">Lighting Package / Service Tier</th>
           <th scope="col">2026 Installed Price Range</th>
-          <th scope="col">Per-Foot / Monthly Rate</th>
+          <th scope="col">How it is priced</th>
           <th scope="col">Technical Scope, Hardware &amp; Warranty Included</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Per Linear Foot Permanent LED Roofline Track</strong></td>
-          <td><strong>$30 - $60 / linear ft</strong></td>
-          <td>Custom measured on-site</td>
+          <td><strong>$38 per linear foot</strong></td>
+          <td>100 ft minimum, measured on site</td>
           <td>Anodized aluminum track color-matched to white, bronze, brown, or black fascia; individually addressable RGBIC-RD LEDs (4-in pitch, 16M colors, 2700K-5000K warm white, IP67 waterproof, -40°F to 140°F); stainless soffit screws.</td>
         </tr>
         <tr>
-          <td><strong>Starter Single-Facade Package (~30 Linear Ft)</strong></td>
-          <td><strong>From $950</strong></td>
-          <td>~$32/mo (0% APR, 12 mos)</td>
-          <td>Front entry &amp; primary gable roofline (~30 ft, 1 zone), weatherproof garage Wi-Fi controller, iOS/Android app setup, 200+ holiday presets, lifetime track warranty, 5-year LED &amp; labor warranty.</td>
+          <td><strong>Minimum Project (100 Linear Ft)</strong></td>
+          <td><strong>$3,800</strong></td>
+          <td>100 ft x $38</td>
+          <td>Front roofline and entry (100 ft), weatherproof garage Wi-Fi controller, iOS/Android app setup, 200+ holiday presets, lifetime track warranty, 5-year LED &amp; labor warranty.</td>
         </tr>
         <tr>
-          <td><strong>Standard Single-Story Home (~80-120 Linear Ft)</strong></td>
-          <td><strong>$2,800 - $5,800</strong></td>
-          <td>~$89/mo (0% APR, 12 mos)</td>
-          <td>Full front facade plus side returns (~80-120 ft, 3 independent zones), daily 2700K-5000K architectural accent lighting + Christmas, Halloween &amp; Game-Day auto-schedules, Alexa/Google Home/Control4 sync, free HOA 3D render.</td>
+          <td><strong>Single-Story Home (100-150 Linear Ft)</strong></td>
+          <td><strong>$3,800 - $5,700</strong></td>
+          <td>Feet x $38</td>
+          <td>Full front facade plus side returns (about 100 to 150 ft, 3 independent zones), daily 2700K-5000K architectural accent lighting + Christmas, Halloween &amp; Game-Day auto-schedules, Alexa/Google Home/Control4 sync, free HOA 3D render.</td>
         </tr>
         <tr>
-          <td><strong>Premium Two-Story Full Perimeter (~180-250 Linear Ft)</strong></td>
-          <td><strong>$5,800 - $9,000</strong></td>
-          <td>~$169/mo (0% APR, 12 mos)</td>
+          <td><strong>Two-Story Full Perimeter (200-250 Linear Ft)</strong></td>
+          <td><strong>$7,600 - $9,500</strong></td>
+          <td>Feet x $38</td>
           <td>First and second story eaves, peaks &amp; dormers (5+ zones), two-story ladder/scaffold rigging, concealed attic wiring drops, music-sync controller, and integrated patio or landscape zone capability.</td>
         </tr>
         <tr>
           <td><strong>Patio, Pool Deck &amp; Landscape Lighting Add-Ons</strong></td>
-          <td><strong>$1,100 - $1,400+</strong></td>
-          <td>Synced to main controller</td>
-          <td>IP67 splash-rated pool deck perimeter track ($1,400+), pergola &amp; outdoor kitchen bistro track ($1,200+), or 12V low-voltage pathway &amp; tree uplighting ($1,100+) controlled in the same app.</td>
+          <td><strong>$38 per foot</strong></td>
+          <td>Added to your main install</td>
+          <td>IP67 splash-rated pool deck perimeter track, pergola &amp; outdoor kitchen bistro track, or 12V low-voltage pathway &amp; tree uplighting controlled in the same app. Priced by the foot with your roofline.</td>
         </tr>
         <tr>
           <td><strong>Custom Estate &amp; Commercial Roofline Systems (300-600+ Ft)</strong></td>
-          <td><strong>$7,500 - $15,000+</strong></td>
-          <td>Multi-building / Volume SLA</td>
+          <td><strong>$11,400 - $22,800+</strong></td>
+          <td>300 to 600+ ft x $38</td>
           <td>Custom luxury estates, restaurants, bars, hotels, retail storefronts, churches, auto dealerships &amp; HOA communities; multi-controller synchronization, COI documentation, and same-day Central Valley SLA response.</td>
         </tr>
       </tbody>
@@ -561,8 +565,8 @@ const christmasCostComparisonBlock = () => `
           </tr>
         </thead>
         <tbody>
-          <tr><td class="ct-feat">Up-front cost</td><td class="ct-ours">$950-$9,000 once</td><td>$800-$1,800 every year</td></tr>
-          <tr><td class="ct-feat">Cost over 10 years</td><td class="ct-ours">~$3,800 average</td><td>$8,000-$18,000</td></tr>
+          <tr><td class="ct-feat">Up-front cost</td><td class="ct-ours">$38 per foot, once (from $3,800)</td><td>$800-$1,800 every year</td></tr>
+          <tr><td class="ct-feat">Cost over 10 years</td><td class="ct-ours">$3,800 to $9,500 for most homes, once</td><td>$8,000-$18,000</td></tr>
           <tr><td class="ct-feat">Holidays covered</td><td class="ct-ours">200+ presets</td><td>Christmas only</td></tr>
           <tr><td class="ct-feat">Annual ladder days</td><td class="ct-ours">Zero</td><td>1-2 per year</td></tr>
           <tr><td class="ct-feat">Storage required</td><td class="ct-ours">None</td><td>Garage space + tubs</td></tr>
@@ -952,11 +956,11 @@ function cityServiceUnique(service, city) {
     paras.push(`Two things ${esc(city.name)} homes do to permanent lighting that nobody warns you about: ${summerHi ? `summers crest ${summerHi}°F and bake any non-IP67-rated chip` : 'long sun hours degrade consumer-grade chips'}, and ${winterLo ? `tule fog drops nighttime humidity onto fixtures` : 'the dust season pushes particulate into anything with an open seam'}. The Jellyfish RGBIC-RD track we install is rated -40°F to 140°F, sealed IP67, and warrantied 5 years on LEDs and lifetime on the track itself.`);
     paras.push(`${esc(svcShort)} on a ${esc(city.name)} home is usually a one-day install-the W-2 crew arrives at 8 AM, the wiring drops cleanly through one attic penetration, and you're cycling colors from the app by sunset. ${isHomeMarket(city) ? `We've installed across ${nb(0)}, ${nb(1)}, and ${nb(2)}` : `Coverage runs across ${nb(0)}, ${nb(1)}, and ${nb(2)}`}${popK ? `, with the ${popK} ${esc(city.name)} households roughly evenly split between single-story tract homes and two-story custom builds` : ''}. ${ucTitle ? `Most ${esc(city.name)} owners start with ${esc(ucTitle.toLowerCase())}; ${esc(ucDesc.toLowerCase())}` : ''}`);
   } else if (variant === 2) {
-    paras.push(`The reason permanent lighting works in ${esc(city.name)} where seasonal Christmas-light services don't is math. A typical ${esc(city.name)} install/teardown service runs $800-$1,800 a year-over a decade that's $8,000-$18,000 versus a ${fromPrice} permanent install once. ${summerHi ? `${summerHi}°F summers also mean you need lighting that doesn't sag or yellow under year-round UV` : 'Year-round UV exposure means consumer string lights yellow and sag within a single season'}, which is why we use commercial-grade aluminum track instead of plastic clip channels.`);
-    paras.push(`${esc(city.name)} ${esc(svcShort.toLowerCase())} installs typically run between $${(service.fromPrice / 1000).toFixed(1)}K (single-story front facade) and $${((service.fromPrice * 6) / 1000).toFixed(1)}K (full perimeter, two-story, multi-zone). HOA submittal packages-spec sheets, 3D renderings, color samples-are included free for any submission you need. ${isHomeMarket(city) ? `${nb(0)}, ${nb(1)}, and ${nb(2)} owners have run the program through their HOAs without amendment.` : `${nb(0)}, ${nb(1)}, and ${nb(2)} all sit under active architectural review, so the submittal package matters as much as the hardware.`} ${ucTitle ? `${esc(ucTitle)} is a common ${esc(city.name)} configuration: ${esc(ucDesc)}` : ''}`);
+    paras.push(`The reason permanent lighting works in ${esc(city.name)} where seasonal Christmas-light services don't is math. A typical ${esc(city.name)} install/teardown service runs $800-$1,800 a year-over a decade that's $8,000-$18,000 versus a permanent install once at $38 per foot (from ${fromPrice}). ${summerHi ? `${summerHi}°F summers also mean you need lighting that doesn't sag or yellow under year-round UV` : 'Year-round UV exposure means consumer string lights yellow and sag within a single season'}, which is why we use commercial-grade aluminum track instead of plastic clip channels.`);
+    paras.push(`${esc(city.name)} ${esc(svcShort.toLowerCase())} installs are $38 per foot with a 100 ft minimum: a 100 ft front roofline is $3,800 and a 250 ft two-story perimeter is $9,500. HOA submittal packages-spec sheets, 3D renderings, color samples-are included free for any submission you need. ${isHomeMarket(city) ? `${nb(0)}, ${nb(1)}, and ${nb(2)} owners have run the program through their HOAs without amendment.` : `${nb(0)}, ${nb(1)}, and ${nb(2)} all sit under active architectural review, so the submittal package matters as much as the hardware.`} ${ucTitle ? `${esc(ucTitle)} is a common ${esc(city.name)} configuration: ${esc(ucDesc)}` : ''}`);
   } else {
     paras.push(`Architecturally, ${esc(city.name)} runs the gamut: ${nb(0)} stucco ranchers, ${nb(1)} two-story Mediterranean builds, and the older bungalows around ${nb(2)} with deep porch overhangs. ${esc(svcShort)} reads differently on each-a tract single-story takes ~80 linear feet of track on the front facade, while a custom build with multiple roof planes can need 200+ feet across three to five independent zones.`);
-    paras.push(`We design every ${esc(city.name)} job around what the home actually needs, not a flat per-foot price. The free on-site quote includes measurement, ladder-access check, written pricing on the spot, and a 3D render of the lit-up facade if your HOA wants one. Being ${dispatchLine(city, { short: true })} means a tight feedback loop on warranty and service. ${ucTitle ? `${esc(ucTitle)}: ${esc(ucDesc)}` : `Pricing starts at ${fromPrice} for the front facade and scales with the size of the home.`}`);
+    paras.push(`We design every ${esc(city.name)} job around what the home actually needs. Pricing is a flat $38 per foot, 100 ft minimum. The free on-site quote includes measurement, ladder-access check, written pricing on the spot, and a 3D render of the lit-up facade if your HOA wants one. Being ${dispatchLine(city, { short: true })} means a tight feedback loop on warranty and service. ${ucTitle ? `${esc(ucTitle)}: ${esc(ucDesc)}` : `Pricing starts at ${fromPrice} (100 ft) and is $38 per foot from there.`}`);
   }
   // Two additional paragraphs sourced from per-city fields that are genuinely distinct - // climate.notes is uniquely written for each city, and communities/schools are real local
   // entities. Without these, matrix pages ran ~26% unique body content across 650 URLs,
@@ -1174,7 +1178,7 @@ function renderServiceCity(service, city) {
   // Short service name for tight title; fall back to full if no obvious shortening
   const svcShort = service.shortName || svcName.replace(/^(Architectural |Custom |Permanent |Commercial )/, '');
   const h1 = `${svcName} Installation in ${city.name}, CA`;
-  // Title: aim for 50-60 chars. e.g. "Accent Lighting Fresno CA | $950+ | Twilight Zone"
+  // Title: aim for 50-60 chars. e.g. "Accent Lighting Fresno CA | $3,800+ | Twilight Zone"
   const title = `${svcShort} ${city.name} CA | ${usd(service.fromPrice)}+ | ${BRAND.split(' ')[0]} ${BRAND.split(' ')[1]}`;
   // Description: aim for 150-160 chars. Include city, price, warranty, CTA.
   // Truncate at word boundary to avoid mid-word cuts.
@@ -1195,7 +1199,7 @@ function renderServiceCity(service, city) {
   ];
   const faqs = [
     { q: `How much does ${service.h1.split(' Installation')[0].toLowerCase()} cost in ${city.name}?`,
-      a: `${service.h1.split(' Installation')[0]} in ${city.name} starts at ${usd(service.fromPrice)} for a Starter install. Most ${city.name} homes range ${usd(shared.pricing.standardFrom)}-${usd(shared.pricing.premiumFrom)}. Two-story estates: ${usd(shared.pricing.estateFrom)}+. Financing from $89/month at 0% APR.` },
+      a: `${service.h1.split(' Installation')[0]} in ${city.name} is $38 per foot installed with a 100 ft minimum, so jobs start at $3,800. A 150 ft single-story roofline is $5,700 and a 250 ft two-story perimeter is $9,500. 0% APR financing on approved credit.` },
     { q: `Do you serve ${city.neighborhoods[0]} and ${city.neighborhoods[1]}?`,
       a: `Yes. We install across all ${city.name} neighborhoods including ${city.neighborhoods.slice(0, 6).join(', ')}, and surrounding ZIPs ${city.zips.join(', ')}.` },
     { q: `Will the lights survive ${city.name} summers?`,
@@ -1327,8 +1331,8 @@ function renderServiceHub(service) {
 // ---------- TEMPLATE: City Hub ----------
 function renderCityHub(city) {
   const h1 = `Permanent Outdoor Lighting in ${city.name}, CA`;
-  const title = `Permanent Outdoor Lights ${city.name} CA | From $950 | ${BRAND}`;
-  const desc = `Permanent outdoor lighting installer serving ${city.name}, CA and ${city.neighborhoods.slice(0, 3).join(', ')}. From $950. 5-year warranty. ${shared.brand.rating}★ from ${shared.brand.reviews} Google reviews.`;
+  const title = `Permanent Outdoor Lights ${city.name} CA | $38/ft Installed | ${BRAND}`;
+  const desc = `Permanent outdoor lighting installer serving ${city.name}, CA and ${city.neighborhoods.slice(0, 3).join(', ')}. $38 per foot installed, 100 ft minimum. 5-year warranty. ${shared.brand.rating}★ from ${shared.brand.reviews} Google reviews.`;
   const canonical = `/permanent-outdoor-lights-${city.slug}`;
   const crumbs = [
     { name: 'Home', url: '/' },
@@ -1337,7 +1341,7 @@ function renderCityHub(city) {
   ];
   const faqs = [
     { q: `Do you serve all of ${city.name}?`, a: `Yes-every ZIP in ${city.name} (${city.zips.join(', ')}) and every neighborhood including ${city.neighborhoods.slice(0, 6).join(', ')}.` },
-    { q: `How much does permanent lighting cost in ${city.name}?`, a: `Starts at $950 for a single-facade Starter install. Most ${city.name} homes land $2,800-$5,800. Two-story estates $5,800-$9,000. Financing from $89/month.` },
+    { q: `How much does permanent lighting cost in ${city.name}?`, a: `$38 per foot installed with a 100 ft minimum, so projects start at $3,800. A 150 ft roofline is $5,700, a 250 ft two-story perimeter is $9,500. 0% APR financing on approved credit.` },
     { q: `What's the most popular install style in ${city.name}?`, a: city.popularUseCase || `Full eave-and-soffit outline with warm-white architectural mode for daily use plus 200+ holiday presets.` },
     { q: `How long does it take you to get to ${city.name}?`, a: `${dispatchLine(city)} Either way it is the same W-2 install crew-no subcontractors.` },
     { q: `Do you handle HOAs in ${city.name}?`, a: `Yes. We've submitted to most ${city.name}-area HOAs and provide spec sheets and 3D renderings at no charge.` }
@@ -1348,7 +1352,7 @@ function renderCityHub(city) {
     headerHTML(canonical) +
     `<main>` +
     breadcrumbBlock(crumbs) +
-    heroBlock({ kicker: `Serving ${city.name}, CA · From $950`, h1, lead: city.intro, ctaPrice: 950, img: heroImg }) +
+    heroBlock({ kicker: `Serving ${city.name}, CA · $38/ft installed`, h1, lead: city.intro, ctaPrice: 3800, img: heroImg }) +
     trustBar() +
     `<section class="container intro-block">
       ${sectionHead({ eyebrow: `${city.name}, CA (${city.zipRange || (city.zips || [])[0] || ''})`, h2: `Permanent Outdoor LED & Christmas Light Installation in`, em: `${city.name}, CA`, intro: city.intro })}
@@ -1369,7 +1373,7 @@ function renderCityHub(city) {
       </aside>
       <p class="muted">Also searched as: ${city.name} permanent outdoor lights, outdoor lights permanent ${city.name}, permanent out door lights ${city.name}, permanent exterior house lighting ${city.name}, ${city.name} christmas lighting company.</p>
     </section>` +
-    pricingBenchmarkTableBlock({ cityName: `${city.name}, CA (${city.zipRange || (city.zips || [])[0] || ''})`, serviceName: 'Permanent Outdoor LED Lighting', fromPrice: 950 }) +
+    pricingBenchmarkTableBlock({ cityName: `${city.name}, CA (${city.zipRange || (city.zips || [])[0] || ''})`, serviceName: 'Permanent Outdoor LED Lighting', fromPrice: 3800 }) +
     installPhotoGrid({ category: 'residential', seed: city.slug, kicker: `${city.name} Installations`, h2: `Completed Permanent Roofline Lighting Installs in`, em: `${city.name}, CA`, intro: `Selected from our ${shared.brand.installs}+ verified Central Valley and Northern California installations.` }) +
     `<section class="solutions container">
       ${sectionHead({ eyebrow: `${city.name} Lighting Services`, h2: `Permanent Christmas, Accent & Security Lighting Services in`, em: `${city.name}, CA`, intro: `Select the permanent LED lighting configuration for your property. Installed by our W-2 crew with a 5-year warranty and genuine Jellyfish RGBIC-RD hardware.` })}
@@ -1409,7 +1413,7 @@ function renderVertical(v) {
     { name: v.h1.split(' Installation')[0].split(' in ')[0], url: canonical }
   ];
   const faqs = [
-    { q: `How much does ${(v.h1.split(' Installation')[0]).toLowerCase()} cost?`, a: `${v.h1.split(' Installation')[0]} starts at ${usd(v.fromPrice)} for typical commercial installations. Multi-property and chain-account pricing available.` },
+    { q: `How much does ${(v.h1.split(' Installation')[0]).toLowerCase()} cost?`, a: `${v.h1.split(' Installation')[0]} is $38 per foot installed with a 100 ft minimum (from $3,800). Large and multi-property jobs are priced the same way, by the foot.` },
     { q: 'Do you handle multi-location accounts?', a: 'Yes-we manage multi-property contracts across the Central Valley with single-invoice billing and dedicated account management.' },
     { q: 'How fast is service response?', a: 'Same-day in Fresno County, next business day across the Central Valley. Service contracts include guaranteed SLA.' },
     { q: 'Are the systems insurance-friendly?', a: 'Yes. IP67-rated, UL-listed components, and we provide certificates of insurance on request.' }
@@ -1609,9 +1613,9 @@ function renderCost({ slug, h1, title, desc, kw, lead, sections, faqs }) {
     heroBlock({ kicker: 'Transparent pricing', h1, lead, img: heroImg }) +
     trustBar() +
     statsCounters([
-      { num: usd(shared.pricing.starterFrom), lab: 'Starter from' },
-      { num: usd(shared.pricing.standardFrom), lab: 'Standard from' },
-      { num: usd(shared.pricing.premiumFrom), lab: 'Premium from' },
+      { num: '$' + PER_FT, lab: 'Per foot installed' },
+      { num: MIN_FT + ' ft', lab: 'Minimum project' },
+      { num: usd(FROM), lab: 'Projects start at' },
       { num: '0% APR', lab: '12-month financing' }
     ]) +
     sections.map((s, i) => `<section class="container cost-section">
@@ -1619,7 +1623,7 @@ function renderCost({ slug, h1, title, desc, kw, lead, sections, faqs }) {
       ${s.body.map(p => `<p>${esc(p)}</p>`).join('')}
       ${s.table ? `<table class="price-table"><thead><tr>${s.table.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
     </section>`).join('') +
-    pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: h1.replace(/\s*\(2026.*\)/, ''), fromPrice: 950 }) +
+    pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: h1.replace(/\s*\(2026.*\)/, ''), fromPrice: 3800 }) +
     testimonialBlock(fresno, pickPhotos('residential', slug + 't', 1)[0]) +
 
     faqBlock(faqs) +
@@ -1654,7 +1658,7 @@ function renderArticle({ slug, h1, title, desc, kw, kicker, lead, parent, body, 
     heroBlock({ kicker, h1, lead, img: heroImg }) +
     trustBar() +
     body +
-    (!body.includes('<table') ? pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: h1, fromPrice: 950 }) : '') +
+    (!body.includes('<table') ? pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: h1, fromPrice: 3800 }) : '') +
     (slug === 'pricing' ? christmasCostComparisonBlock() : '') +
     (isGuide ? testimonialBlock(fresno) : '') +
     (faqs.length ? faqBlock(faqs) : '') +
@@ -1741,7 +1745,7 @@ function renderPost(post) {
          return sectionHTML;
        }).join('')}
      </article>` +
-    pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: 'Permanent Outdoor LED Lighting', fromPrice: 950 }) +
+    pricingBenchmarkTableBlock({ cityName: 'Fresno, Clovis & Central California', serviceName: 'Permanent Outdoor LED Lighting', fromPrice: 3800 }) +
     testimonialBlock(fresno, pickPhotos(photoCat, post.slug + 't', 1)[0]) +
     (post.faqs && post.faqs.length ? faqBlock(post.faqs) : '') +
     (related.length ? `<section class="container related-posts">
@@ -1882,8 +1886,8 @@ if (posts.length) {
 function buildCostPages() {
   const out = [];
   const baseFaqs = [
-    { q: 'What is the cheapest option?', a: `Our Starter package starts at ${usd(shared.pricing.starterFrom)} - single facade, ~30 ft, full app control with 16M colors and 200+ patterns, 5-year warranty.` },
-    { q: 'Do you finance?', a: `Yes-0% APR for 12 months. Standard installs run ~$89/month, Premium ~$169/month. $0 down.` },
+    { q: 'What is the smallest job you take?', a: `100 ft, which is ${usd(FROM)} at $${PER_FT} per foot installed. Full app control with 16M colors and 200+ patterns, 5-year warranty.` },
+    { q: 'Do you finance?', a: `Yes. 0% APR for 12 months on approved credit, $0 down.` },
     { q: 'Is the quote firm?', a: 'Yes. Written, fixed price on the spot after a free on-site walk. No upsells, no surprises.' },
     { q: 'Are there permit costs?', a: 'No permit is required for residential under-eave installation in Fresno County. Commercial varies-we handle filing if needed.' }
   ];
@@ -1891,16 +1895,16 @@ function buildCostPages() {
   out.push(renderCost({
     slug: 'cost',
     h1: 'Permanent Outdoor Lighting Cost (2026 Pricing Guide)',
-    title: 'Permanent Outdoor Lighting Cost 2026 | From $950 | Fresno CA',
-    desc: 'Real 2026 pricing for permanent outdoor lighting in Fresno County. Starter from $950, Standard $2,800, Premium $5,800. Financing from $89/month. No quote-only games.',
+    title: 'Permanent Outdoor Lighting Cost 2026 | $38 per Foot | Fresno CA',
+    desc: 'Real 2026 pricing for permanent outdoor lighting in Fresno County. $38 per foot installed, 100 ft minimum, so projects start at $3,800. 0% APR financing on approved credit.',
     kw: 'permanent outdoor lighting cost',
     lead: 'Most installers won\'t publish prices. We do. Here\'s exactly what permanent outdoor lighting costs in 2026.',
     sections: [
-      { h: 'Quick price ranges', body: [`Starter (single facade, ~30 ft): from ${usd(shared.pricing.starterFrom)}.`, `Standard (full front + sides, ~80 ft, single story): from ${usd(shared.pricing.standardFrom)}.`, `Premium (full perimeter, two-story): from ${usd(shared.pricing.premiumFrom)}.`, `Estate (multi-zone, complex rooflines): from ${usd(shared.pricing.estateFrom)}.`],
-        table: { headers: ['Tier', 'Coverage', 'From'], rows: [['Starter', '~30 ft single facade', usd(shared.pricing.starterFrom)], ['Standard', '~80 ft single story', usd(shared.pricing.standardFrom)], ['Premium', 'Two-story full perimeter', usd(shared.pricing.premiumFrom)], ['Estate', 'Multi-zone complex', usd(shared.pricing.estateFrom) + '+']] } },
-      { h: 'What drives the price', body: ['Linear feet of track is the biggest driver. Two-story stories add 30-40% for ladder time. Custom track color (bronze, brown) adds $200-$400. Smart-home integration (Control4, Elan) adds $300-$600.'] },
+      { h: 'Quick price examples', body: [`$${PER_FT} per foot installed, ${MIN_FT} ft minimum.`, `100 ft: ${ftUsd(100)}.`, `150 ft: ${ftUsd(150)}.`, `200 ft: ${ftUsd(200)}.`, `250 ft: ${ftUsd(250)}.`],
+        table: { headers: ['Roofline', 'Installed price'], rows: [['100 ft (minimum)', ftUsd(100)], ['150 ft', ftUsd(150)], ['200 ft', ftUsd(200)], ['250 ft', ftUsd(250)], ['300 ft', ftUsd(300)]] } },
+      { h: 'What sets the price', body: ['Only the linear feet of track. Every foot is $38 installed, with a 100 ft minimum. We measure your roofline at the free on site quote and give you the written total.'] },
       { h: 'What\'s included', body: ['Genuine Jellyfish RGBIC-RD aluminum track. IP67 weather-rated LEDs. Color-matched to your trim. Concealed wiring. Weatherproof control box. App setup and walkthrough. 5-year track warranty. 5-year LED warranty. 7-day refund guarantee.'] },
-      { h: 'Financing', body: [`0% APR for 12 months. Starter ~${usd(shared.pricing.starterMonthly)}/mo. Standard ~${usd(shared.pricing.standardMonthly)}/mo. Premium ~${usd(shared.pricing.premiumMonthly)}/mo. $0 down. Soft credit pull, decision in 60 seconds.`] }
+      { h: 'Financing', body: [`0% APR for 12 months on approved credit. $0 down. Soft credit pull, decision in 60 seconds.`] }
     ],
     faqs: baseFaqs
   }));
@@ -1909,11 +1913,11 @@ function buildCostPages() {
     slug: `cost-${c.slug}`,
     h1: `Permanent Outdoor Lighting Cost in ${c.name}, CA (2026)`,
     title: `Permanent Outdoor Lighting Cost ${c.name} CA | 2026 Pricing`,
-    desc: `Real 2026 prices for permanent outdoor lighting in ${c.name}, CA. Starter from $950. Most ${c.name} homes $2,800-$5,800. Financing from $89/month.`,
+    desc: `Real 2026 prices for permanent outdoor lighting in ${c.name}, CA. $38 per foot installed, 100 ft minimum, from $3,800. 0% APR financing on approved credit.`,
     kw: `permanent outdoor lighting cost ${c.name.toLowerCase()}`,
     lead: `Pricing for ${c.name} homes specifically-based on actual ${c.name} installs we've completed across ${c.neighborhoods.slice(0, 3).join(', ')}.`,
     sections: [
-      { h: `${c.name} price ranges (typical homes)`, body: [`Most ${c.name} single-story homes (1,800-2,400 sq ft) land Standard tier: ${usd(shared.pricing.standardFrom)}-${usd(shared.pricing.premiumFrom)}.`, `Two-story homes in ${c.neighborhoods[0]} and ${c.neighborhoods[1]} typically Premium tier: ${usd(shared.pricing.premiumFrom)}-${usd(shared.pricing.estateFrom)}.`, `Tract starter homes: ${usd(shared.pricing.starterFrom)}-${usd(shared.pricing.standardFrom)}.`] },
+      { h: `${c.name} price examples`, body: [`Every ${c.name} job is $${PER_FT} per foot installed, ${MIN_FT} ft minimum.`, `A 150 ft single-story roofline: ${ftUsd(150)}.`, `A 250 ft two-story perimeter in ${c.neighborhoods[0]} or ${c.neighborhoods[1]}: ${ftUsd(250)}.`] },
       { h: 'What\'s the same as our master pricing', body: ['Same RGBIC-RD hardware. Same 5-year warranty. Same 7-day refund. Same financing terms (0% APR, 12 months).'] },
       { h: `${c.name}-specific notes`, body: [dispatchLine(c), `${c.name} summer highs of ${c.climate.summerHigh}°F are well within our IP67/-40°F-to-140°F operating envelope.`, c.popularUseCase ? `Most-requested in ${c.name}: ${c.popularUseCase}` : ''].filter(Boolean) }
     ],
@@ -1929,7 +1933,7 @@ function buildCostPages() {
     kw: `${s.primaryKw} cost`,
     lead: `Pricing specifically for ${(s.h1.split(' Installation')[0]).toLowerCase()} - based on ${shared.brand.installs}+ installs across the Central Valley.`,
     sections: [
-      { h: 'Price ranges', body: [`Starts at ${usd(s.fromPrice)}. Most installs land ${usd(s.fromPrice)}-${usd(s.fromPrice * 3)}.`] },
+      { h: 'Price', body: [`$${PER_FT} per foot installed, ${MIN_FT} ft minimum, so jobs start at ${usd(FROM)}.`] },
       { h: 'What\'s included', body: [s.intro] },
       { h: 'Specs', body: s.specs.slice(0, 3).map(sp => `${sp.label}: ${sp.value}`) }
     ],
@@ -1938,10 +1942,10 @@ function buildCostPages() {
   // Cost variants (general)
   const variants = [
     { slug: 'cost-vs-seasonal', h1: 'Permanent vs Seasonal Christmas Lights: 5-Year Cost', desc: 'Permanent lighting vs annual seasonal Christmas light installation-5-year cost compared.', lead: 'Seasonal hangs run $850-$1,400 a year in Fresno. Five years of that is the breakeven for permanent.', kw: 'permanent lights vs seasonal cost' },
-    { slug: 'cost-financing', h1: 'Permanent Lighting Financing: $89/Month at 0% APR', desc: '0% APR financing for permanent outdoor lighting. From $32/month Starter, $89/month Standard, $169/month Premium.', lead: '$0 down. 12 months at 0% APR. Soft credit pull. Decision in 60 seconds.', kw: 'permanent lighting financing' },
-    { slug: 'cost-2-story', h1: 'Permanent Lighting Cost for Two-Story Homes', desc: 'Two-story permanent lighting installation pricing. Typically $5,800-$9,000 for full perimeter. Same warranty.', lead: 'Two-story homes run roughly 30-40% more than single-story-the work is in ladder time, not hardware.', kw: 'permanent lights two story cost' },
-    { slug: 'cost-per-foot', h1: 'Permanent Outdoor Lighting Cost Per Foot', desc: 'Cost per linear foot for professionally installed permanent outdoor lighting. Typically $30-$60/ft installed.', lead: 'Installed cost runs $30-$60 per linear foot, depending on tier and access. Here\'s the math.', kw: 'permanent outdoor lighting cost per foot' },
-    { slug: 'cost-commercial', h1: 'Commercial Permanent Lighting Cost', desc: 'Commercial permanent outdoor lighting pricing for restaurants, hotels, storefronts, HOAs, and more. From $4,500.', lead: 'Commercial pricing scales with linear feet, complexity, and zone count. Most multi-property accounts qualify for volume terms.', kw: 'commercial permanent lighting cost' },
+    { slug: 'cost-financing', h1: 'Permanent Lighting Financing at 0% APR', desc: '0% APR financing for permanent outdoor lighting on approved credit. $0 down, 12 months.', lead: '$0 down. 12 months at 0% APR. Soft credit pull. Decision in 60 seconds.', kw: 'permanent lighting financing' },
+    { slug: 'cost-2-story', h1: 'Permanent Lighting Cost for Two-Story Homes', desc: 'Two-story permanent lighting installation pricing. $38 per foot: a 200 ft perimeter is $7,600, 250 ft is $9,500. Same warranty.', lead: 'Two-story homes cost more because they have more roofline. The rate stays $38 per foot.', kw: 'permanent lights two story cost' },
+    { slug: 'cost-per-foot', h1: 'Permanent Outdoor Lighting Cost Per Foot', desc: 'Cost per linear foot for professionally installed permanent outdoor lighting: $38 per foot installed, 100 ft minimum.', lead: 'We charge $38 per linear foot installed, with a 100 ft minimum. Here is the math for common rooflines.', kw: 'permanent outdoor lighting cost per foot' },
+    { slug: 'cost-commercial', h1: 'Commercial Permanent Lighting Cost', desc: 'Commercial permanent outdoor lighting pricing for restaurants, hotels, storefronts, HOAs, and more. $38 per foot installed, 100 ft minimum.', lead: 'Commercial jobs are priced the same way as homes: $38 per linear foot installed, 100 ft minimum.', kw: 'commercial permanent lighting cost' },
     { slug: 'cost-hoa', h1: 'HOA & Apartment Permanent Lighting Cost', desc: 'Multi-unit permanent lighting cost for HOAs and apartment complexes in the Central Valley.', lead: 'Per-unit pricing drops 20-30% on multi-unit accounts. Single-invoice billing. SLA service contracts.', kw: 'hoa permanent lighting cost' }
   ];
   variants.forEach(v => out.push(renderCost({
@@ -1982,7 +1986,7 @@ function buildGuides() {
       <p>${esc(g.desc)}</p>
       <h2>The full breakdown</h2>
       <p>Permanent outdoor lighting from ${esc(BRAND)} uses ${esc(shared.tech.ledType)} LEDs in aluminum track that's color-matched to your trim. The system delivers ${esc(shared.tech.colors)} colors per pixel, ${shared.tech.patterns}+ preset patterns, and a ${esc(shared.tech.lifespan)} lifespan rated to ${esc(shared.tech.weatherRating)} weather and ${esc(shared.tech.tempRange)}.</p>
-      <p>Pricing starts at ${usd(shared.pricing.starterFrom)} for a Starter install. Most homes land between ${usd(shared.pricing.standardFrom)} and ${usd(shared.pricing.premiumFrom)}. Financing is available at 0% APR for 12 months, with $0 down.</p>
+      <p>Pricing is $${PER_FT} per foot installed with a ${MIN_FT} ft minimum, so projects start at ${usd(FROM)}. A 150 ft roofline is ${ftUsd(150)}. Financing is available at 0% APR for 12 months on approved credit, with $0 down.</p>
       <p>The system covers Christmas, Halloween, July 4th, Thanksgiving, Easter, Valentine's Day, St. Patrick's Day, Diwali, game day, and architectural warm-white year-round. One install, every holiday.</p>
       <h2>Why it matters</h2>
       <p>Most homeowners think "permanent Christmas lights" and stop there. The reality is the system runs warm-white architectural mode 350 days a year and cycles through 200+ holiday presets the other 15. It's a year-round amenity, not a seasonal toy.</p>
@@ -1992,7 +1996,7 @@ function buildGuides() {
     faqs: [
       { q: 'How long does install take?', a: 'Single-story homes 6-8 hours. Two-story 1-2 days.' },
       { q: 'What\'s the warranty?', a: `5-year warranty on track, LEDs, and workmanship. Plus 7-day refund guarantee.` },
-      { q: 'How much does it cost?', a: `Starts at ${usd(shared.pricing.starterFrom)}. Most homes ${usd(shared.pricing.standardFrom)}-${usd(shared.pricing.premiumFrom)}. Financing from ${usd(shared.pricing.standardMonthly)}/month.` }
+      { q: 'How much does it cost?', a: `$${PER_FT} per foot installed, ${MIN_FT} ft minimum, so projects start at ${usd(FROM)}. 0% APR financing on approved credit.` }
     ]
   })));
   return out;
@@ -2072,13 +2076,13 @@ function buildUtility() {
   }));
   // /llms-visible AI/LLM info page (FAQPage-schema'd for direct AI extraction)
   const llmsFaqs = [
-    { q: 'How much does permanent outdoor lighting cost in Fresno?', a: `Pricing starts at $${shared.pricing.starterFrom} for a Starter front-accent install. Most single-story Fresno homes range $${shared.pricing.standardFrom.toLocaleString()}-$${shared.pricing.premiumFrom.toLocaleString()}. Two-story homes typically run $${shared.pricing.premiumFrom.toLocaleString()}-$9,000. Estate and commercial installs start at $${shared.pricing.estateFrom.toLocaleString()}. Financing from $${shared.pricing.standardMonthly}/month at ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months.` },
+    { q: 'How much does permanent outdoor lighting cost in Fresno?', a: `$${PER_FT} per foot installed with a ${MIN_FT} ft minimum, so projects start at ${usd(FROM)}. A 150 ft single-story roofline is ${ftUsd(150)}; a 250 ft two-story perimeter is ${ftUsd(250)}. 0% APR financing for ${shared.pricing.financingMonths} months on approved credit.` },
     { q: 'How long does a permanent outdoor lighting install take?', a: 'Most residential installs complete in a single day (6-8 hours). Two-story homes take 1-2 days. The W-2 in-house crew arrives at 8 AM and finishes by sunset on most single-story builds.' },
     { q: 'Are permanent outdoor lights visible during the day?', a: 'No. The aluminum track is color-matched to your trim-white, bronze, brown, or black-and tucked under the eave. Invisible from the curb during daylight.' },
     { q: 'What is the warranty on Twilight Zone permanent lighting?', a: 'Lifetime on track. 5 years on LEDs and workmanship. 7-day refund guarantee. If you are not satisfied within 7 days, every fixture is pulled and 100% refunded.' },
     { q: 'Will permanent outdoor lights raise my electric bill?', a: 'Negligibly. Roughly the same draw as a single ceiling fan. Most customers see $3-$8/month added.' },
     { q: 'Can I control the lights from my phone?', a: `Yes. The companion app (iOS and Android) controls 16 million colors, ${shared.tech.patterns}+ patterns, scheduling, zoning, and music sync. Compatible with ${shared.tech.appCompat.join(', ')}.` },
-    { q: 'Is permanent lighting cheaper than annual Christmas-light service?', a: `Over 10 years, yes. A Standard install at $${shared.pricing.standardFrom.toLocaleString()} vs typical Fresno Christmas-light services at $800-$1,800/year ($8,000-$18,000 over 10 years).` },
+    { q: 'Is permanent lighting cheaper than annual Christmas-light service?', a: `Over 10 years, usually yes. A 150 ft install at ${ftUsd(150)} vs typical Fresno Christmas-light services at $800-$1,800/year ($8,000-$18,000 over 10 years).` },
     { q: 'Will the lights survive Fresno heat?', a: 'Yes. IP67 weather-rated, tested -40°F to 140°F. The same chips perform in Phoenix summers and Minnesota winters.' },
     { q: 'Do you handle HOA submittals?', a: 'Yes. We provide spec sheets and 3D renderings for HOA submittals at no charge. We have installed in most Fresno-area HOAs without amendment.' },
     { q: 'What cities does Twilight Zone Permanent Lighting serve?', a: `${regionsInUse().map(r => `${r}: ${citiesInRegion(r).map(c => c.name).join(', ')}`).join('. ')}. Headquarters and same-day service are in the Central Valley; other regions are covered by scheduled regional install crews. Free on-site estimates throughout.` }
@@ -2143,15 +2147,15 @@ function buildUtility() {
 
       <h2>Pricing (canonical)</h2>
       <table>
-        <thead><tr><th scope="col">Tier</th><th scope="col">From</th><th scope="col">Monthly (financed)</th><th scope="col">Scope</th></tr></thead>
+        <thead><tr><th scope="col">Roofline</th><th scope="col">Installed price</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Starter</th><td>$${shared.pricing.starterFrom}</td><td>$${shared.pricing.starterMonthly}/mo</td><td>Single facade · ~30 ft · 1 zone</td></tr>
-          <tr><th scope="row">Standard</th><td>$${shared.pricing.standardFrom.toLocaleString()}</td><td>$${shared.pricing.standardMonthly}/mo</td><td>Single-story · ~100 ft · 3 zones</td></tr>
-          <tr><th scope="row">Premium</th><td>$${shared.pricing.premiumFrom.toLocaleString()}</td><td>$${shared.pricing.premiumMonthly}/mo</td><td>Two-story · ~200 ft · 5+ zones</td></tr>
-          <tr><th scope="row">Estate</th><td>$${shared.pricing.estateFrom.toLocaleString()}+</td><td>custom</td><td>Custom architectural · multi-zone advanced control</td></tr>
+          <tr><th scope="row">100 ft (minimum)</th><td>${ftUsd(100)}</td></tr>
+          <tr><th scope="row">150 ft</th><td>${ftUsd(150)}</td></tr>
+          <tr><th scope="row">200 ft</th><td>${ftUsd(200)}</td></tr>
+          <tr><th scope="row">250 ft</th><td>${ftUsd(250)}</td></tr>
         </tbody>
       </table>
-      <p>Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months. $0 down. 60-second pre-qualification.</p>
+      <p>$${PER_FT} per foot installed, ${MIN_FT} ft minimum. Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months on approved credit. $0 down.</p>
 
       <h2>Structured data coverage</h2>
       <p>Every page on this site emits a JSON-LD <code>@graph</code> with cross-referenced <code>@id</code>s, including: <code>WebSite</code>, <code>Organization</code> (with full <code>address</code>, <code>geo</code>, <code>contactPoint</code>, <code>aggregateRating</code>, <code>sameAs</code>), <code>BreadcrumbList</code>, and where applicable <code>Service</code>, <code>HomeAndConstructionBusiness</code> (per-city, with full ZIP <code>areaServed</code> and <code>openingHoursSpecification</code>), <code>FAQPage</code> with full <code>acceptedAnswer.text</code>, <code>BlogPosting</code> with <code>Person</code> author, <code>HowTo</code> for the install process, <code>Review</code> array (individual customer testimonials), <code>Article</code>, and <code>SpeakableSpecification</code> for voice search.</p>
@@ -2189,14 +2193,14 @@ function buildUtility() {
   out.push(renderArticle({
     slug: 'pricing',
     h1: 'Pricing: Permanent Outdoor Lighting',
-    title: `Pricing | From $950 | ${BRAND}`,
-    desc: 'Transparent published pricing. Starter from $950, Standard $2,800, Premium $5,800, Estate $7,500. Financing from $89/month at 0% APR.',
+    title: `Pricing | $38 per Foot Installed | ${BRAND}`,
+    desc: 'Transparent published pricing: $38 per foot installed, 100 ft minimum, projects from $3,800. 0% APR financing on approved credit.',
     kw: 'permanent outdoor lighting pricing',
     kicker: 'Transparent pricing',
     lead: 'Most installers won\'t publish numbers. We do.',
     img: pickPhotos('residential', 'pricing', 1)[0],
     body: statsCounters([
-      { num: usd(shared.pricing.starterFrom), lab: 'Starter from' },
+      { num: '$' + PER_FT, lab: 'Per foot installed' },
       { num: '0% APR', lab: '12-month financing' },
       { num: '7-day', lab: 'Money-back' },
       { num: '5-year', lab: 'Warranty' }
@@ -2204,10 +2208,10 @@ function buildUtility() {
     `<section class="container price-tiers">
       ${sectionHead({ eyebrow: 'Tiers', h2: 'Four published', em: 'price points.', intro: 'No quote-only games. Every install lands in one of these four tiers-final price written on the spot after a free walk.' })}
       <div class="tier-grid">
-        <div class="tier"><div class="tier-eyebrow">Single facade</div><h3>Starter</h3><p class="price">${usd(shared.pricing.starterFrom)}</p><p>~30 ft, single zone, full app control with all 16M colors, 5-year warranty.</p><p class="tier-mo">${usd(shared.pricing.starterMonthly)}/mo at 0% APR</p></div>
-        <div class="tier tier-popular"><div class="tier-eyebrow">Most popular</div><h3>Standard</h3><p class="price">${usd(shared.pricing.standardFrom)}</p><p>Full front + sides, ~80 ft, single story. Most Fresno homes land here.</p><p class="tier-mo">${usd(shared.pricing.standardMonthly)}/mo at 0% APR</p></div>
-        <div class="tier"><div class="tier-eyebrow">Two-story</div><h3>Premium</h3><p class="price">${usd(shared.pricing.premiumFrom)}</p><p>Full perimeter, two-story home. Same hardware, more linear feet, more ladder time.</p><p class="tier-mo">${usd(shared.pricing.premiumMonthly)}/mo at 0% APR</p></div>
-        <div class="tier"><div class="tier-eyebrow">Custom</div><h3>Estate</h3><p class="price">${usd(shared.pricing.estateFrom)}+</p><p>Multi-zone, complex rooflines, custom design. Built to your spec.</p><p class="tier-mo">Custom financing</p></div>
+        <div class="tier"><div class="tier-eyebrow">Minimum project</div><h3>100 ft</h3><p class="price">${ftUsd(100)}</p><p>Our smallest job. Full app control with all 16M colors, 5-year warranty.</p><p class="tier-mo">$${PER_FT} per foot</p></div>
+        <div class="tier tier-popular"><div class="tier-eyebrow">Single story</div><h3>150 ft</h3><p class="price">${ftUsd(150)}</p><p>Full front plus sides on a single story home.</p><p class="tier-mo">$${PER_FT} per foot</p></div>
+        <div class="tier"><div class="tier-eyebrow">Two story</div><h3>200 ft</h3><p class="price">${ftUsd(200)}</p><p>Full perimeter on a two story home. Same hardware, more feet.</p><p class="tier-mo">$${PER_FT} per foot</p></div>
+        <div class="tier"><div class="tier-eyebrow">Larger homes</div><h3>250 ft+</h3><p class="price">${ftUsd(250)}+</p><p>Complex rooflines, multiple zones, custom design. Still $${PER_FT} per foot.</p><p class="tier-mo">0% APR financing on approved credit</p></div>
       </div>
     </section>` +
     installPhotoGrid({ category: 'residential', seed: 'pricing', kicker: 'Real installs by tier', h2: 'See what each', em: 'tier looks like.' }) +
@@ -2218,7 +2222,7 @@ function buildUtility() {
     slug: 'quote',
     h1: 'Get a Free Quote',
     title: `Free Quote | Permanent Outdoor Lighting | ${BRAND}`,
-    desc: 'Free on-site estimate within 24 hours. Written, fixed pricing on the spot. From $950. 0% APR financing. 7-day refund.',
+    desc: 'Free on-site estimate within 24 hours. Written, fixed pricing on the spot. $38 per foot, 100 ft minimum. 0% APR financing. 7-day refund.',
     kw: 'permanent outdoor lighting quote',
     kicker: 'Free Quote',
     lead: 'Real quote in 24 hours. No phone-tag, no upsells, no surprises.',
@@ -2248,7 +2252,7 @@ function buildUtility() {
     </section>` +
     statsCounters([
       { num: '24 hr', lab: 'Quote turnaround' },
-      { num: usd(shared.pricing.starterFrom), lab: 'Starts at' },
+      { num: '$' + PER_FT + '/ft', lab: 'Installed, 100 ft min' },
       { num: '0% APR', lab: 'Financing available' },
       { num: '$0', lab: 'On-site estimate fee' }
     ]) +
@@ -2267,7 +2271,7 @@ function buildUtility() {
     img: pickPhotos('residential', 'faq', 1)[0],
     body: '',
     faqs: [
-      { q: 'How much does permanent outdoor lighting cost?', a: `Starts at ${usd(shared.pricing.starterFrom)} for a Starter install. Most homes land ${usd(shared.pricing.standardFrom)}-${usd(shared.pricing.premiumFrom)}. Two-story estates ${usd(shared.pricing.premiumFrom)}-${usd(shared.pricing.estateFrom)}+. Financing from ${usd(shared.pricing.standardMonthly)}/month at 0% APR.` },
+      { q: 'How much does permanent outdoor lighting cost?', a: `$${PER_FT} per foot installed, ${MIN_FT} ft minimum, so projects start at ${usd(FROM)}. 150 ft is ${ftUsd(150)}, 250 ft is ${ftUsd(250)}. 0% APR financing on approved credit.` },
       { q: 'How long does the install take?', a: 'Single-story homes finish in 6-8 hours. Two-story 1-2 days.' },
       { q: 'Are the lights visible during the day?', a: 'No. The aluminum track is color-matched to your trim and tucks under the eave. Essentially invisible from the curb.' },
       { q: 'What\'s the warranty?', a: `5-year warranty on track, LEDs, and workmanship. Plus our 7-day refund guarantee.` },
@@ -2289,7 +2293,7 @@ function buildUtility() {
       name: 'How permanent outdoor lighting is installed',
       description: 'Five-step install process for permanent outdoor lighting from quote to walkthrough.',
       totalTime: 'PT8H',
-      estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: shared.pricing.standardFrom },
+      estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: FROM },
       tool: [
         { '@type': 'HowToTool', name: 'Aluminum LED track' },
         { '@type': 'HowToTool', name: 'RGBIC-RD LED strip' },
@@ -2408,7 +2412,7 @@ function buildNeighborhoods() {
         slug: `permanent-outdoor-lights-${c.slug}-${nslug}`,
         h1: `Permanent Outdoor Lighting in ${n}, ${c.name}`,
         title: `Permanent Outdoor Lights ${n} ${c.name} CA | ${BRAND}`,
-        desc: `Permanent outdoor lighting installer for ${n} in ${c.name}, CA. From $950. 5-year warranty. ${shared.brand.installs}+ Central Valley installs.`,
+        desc: `Permanent outdoor lighting installer for ${n} in ${c.name}, CA. $38 per foot installed, 100 ft minimum. 5-year warranty. ${shared.brand.installs}+ Central Valley installs.`,
         kw: `permanent outdoor lights ${n.toLowerCase()} ${c.name.toLowerCase()}`,
         kicker: `${c.name} · Neighborhood`,
         parent: { name: c.name, url: `/permanent-outdoor-lights-${c.slug}` },
@@ -2417,7 +2421,7 @@ function buildNeighborhoods() {
         body: `<section class="container article-body">
           ${sectionHead({ eyebrow: `${n}, ${c.name}`, h2: `About`, em: n + '.', intro: `${n} is one of ${c.name}'s established neighborhoods. ${isHomeMarket(c) ? `We've installed permanent outdoor lighting across ${n} and the surrounding ${c.neighborhoods.slice(0, 4).join(', ')} corridor.` : `Coverage includes ${n} and the surrounding ${c.neighborhoods.slice(0, 4).join(', ')} corridor.`} ${dispatchLine(c)}` })}
           <h2>What ${esc(n)} homes typically run</h2>
-          <p>Most ${esc(n)} single-story homes land Standard tier (${usd(shared.pricing.standardFrom)}-${usd(shared.pricing.premiumFrom)}). Two-story homes Premium tier (${usd(shared.pricing.premiumFrom)}-${usd(shared.pricing.estateFrom)}). Tract starter homes can come in at Starter (${usd(shared.pricing.starterFrom)}).</p>
+          <p>Every ${esc(n)} job is $${PER_FT} per foot installed with a ${MIN_FT} ft minimum. A 150 ft single-story roofline is ${ftUsd(150)}; a 250 ft two-story perimeter is ${ftUsd(250)}.</p>
           <h2>Why local matters</h2>
           <p>If something goes sideways in year four, you call us-not a 1-800 number. W-2 crew, in-house, bonded, insured.</p>
         </section>` +
@@ -2464,7 +2468,7 @@ function buildBrandPages() {
       faqs: [
         { q: 'Does Twilight Zone install Oelo?', a: 'No. We are the authorized Jellyfish dealer for the Fresno area. We can install Jellyfish RGBIC-RD systems with the same warranty backing.' },
         { q: 'Is Oelo better than Jellyfish?', a: 'Oelo is older and more proven over time. Jellyfish has finer pixel density and a more refined app. For most homeowners the difference is marginal-installer quality and local response time matter more than the brand badge.' },
-        { q: 'How much does Oelo cost vs our installs?', a: 'Pricing is roughly comparable: $2,800 to $7,500 for typical residential installs. Our published pricing starts at $950 for a Starter and tops out around $7,500 for Estate.' }
+        { q: 'How much does Oelo cost vs our installs?', a: 'We price at $38 per foot installed with a 100 ft minimum, measured on site. Ask an Oelo dealer for their per foot installed price to compare like for like.' }
       ]
     },
     {
@@ -2553,7 +2557,7 @@ function buildBrandPages() {
         'Govee Permanent Outdoor Lights are a consumer-grade RGBIC LED system designed for DIY installation. The kit ships with the LED string, mounting clips, controller, and a Wi-Fi app. For a single-story home with accessible eaves, a careful homeowner can install the front facade in a weekend.',
         'Common install pitfalls: visible cable runs that did not get tucked into the soffit, clip spacing too wide, controller mounted in a spot that loses Wi-Fi, and connector ends that water-damage in the first heavy rain. None of these are unfixable but each one shows.',
         'When DIY makes sense: single-story home, ground-level access via standard ladder, budget under 700 dollars, and you genuinely enjoy ladder work. When hiring a pro makes more sense: two-story home, complex roofline, you want the track invisible during the day, you want a long warranty, and you want one phone number to call when something fails.',
-        'Our pro install starts at $950 fully installed using Jellyfish RGBIC-RD aluminum track-color-matched to your trim, concealed wiring, 5-year warranty. By the time a homeowner accounts for the value of their own time and the visible-cable trade-off, the gap between DIY Govee and a pro Starter install is smaller than it looks on paper.'
+        'Our pro install is $38 per foot with a 100 ft minimum, fully installed using Jellyfish RGBIC-RD aluminum track color-matched to your trim, concealed wiring, 5-year warranty. A DIY kit costs less up front; what you pay us for is the install, the hidden track and the warranty.'
       ],
       faqs: [
         { q: 'Will you install Govee for me?', a: 'We focus on professional Jellyfish installs. We do not subcontract Govee jobs-the warranty mismatch is not fair to you.' },
@@ -2572,10 +2576,10 @@ function buildBrandPages() {
         'Govee Permanent House Lights are a DIY-friendly RGBIC permanent outdoor lighting kit aimed at homeowners who want the look of a pro install without the pro installer. The system uses individually-addressable RGB LEDs, an external Wi-Fi controller, and a polished consumer app with hundreds of preset patterns.',
         'What Govee gets right: price (typically 400 to 700 dollars for a full kit), ease of programming, decent IP65 weather rating, and a large user community sharing scene presets online. For a single-story Fresno home, the visual outcome at night can rival professional installs.',
         'Where Govee falls short: the cable is more visible by day than aluminum-track systems, the IP65 rating is a step below IP67 for very wet weather, the LED rated lifespan is about half that of pro-grade chips, and the warranty caps at 1 to 2 years vs 5-year on pro systems.',
-        'The five-year math is what changes minds. A Govee kit at 600 dollars plus likely one or two replacement runs over five years lands at 1,200 to 1,800 dollars total. A pro Jellyfish Starter install at 950 dollars all-in, 5-year warranty, lasts the same five years and beyond. Govee wins year one. Pro wins year four.'
+        'Price is where Govee wins. A kit plus one or two replacement runs over five years lands around 1,200 to 1,800 dollars. A pro Jellyfish install is 38 dollars per foot with a 100 ft minimum, so it starts at 3,800 dollars, and it comes with a hidden track, a lifetime track warranty and a 5-year LED warranty. You are paying for the install, the look and the warranty.'
       ],
       faqs: [
-        { q: 'Are Govee permanent house lights worth it?', a: 'For a single-story home, modest budget, and a homeowner who likes DIY: yes. For two-story homes, complex rooflines, or anyone who wants set-and-forget reliability: pro install wins on five-year cost.' }
+        { q: 'Are Govee permanent house lights worth it?', a: 'For a single-story home, modest budget, and a homeowner who likes DIY: yes. For two-story homes, complex rooflines, or anyone who wants set-and-forget reliability: pro install wins on look, weather rating and warranty.' }
       ]
     },
     {
@@ -2663,7 +2667,7 @@ function buildGalleries() {
         </div>
       </section>
       <section class="container article-body">
-        ${sectionHead({ eyebrow: 'Want this look?', h2: 'Free quote in', em: '24 hours.', intro: `We measure, design, and price in writing on the spot. From ${usd(shared.pricing.starterFrom)}. 5-year track warranty. 7-day refund guarantee.` })}
+        ${sectionHead({ eyebrow: 'Want this look?', h2: 'Free quote in', em: '24 hours.', intro: `We measure, design, and price in writing on the spot. $${PER_FT} per foot, ${MIN_FT} ft minimum. 5-year track warranty. 7-day refund guarantee.` })}
       </section>`
     }));
   });
@@ -2777,7 +2781,7 @@ const notFoundHTML = head({
   `<section class="solutions container">
     ${sectionHead({ eyebrow: 'Try these instead', h2: 'Most-visited', em: 'pages.' })}
     ${solutionsGrid([
-      { h: 'Pricing', p: 'Transparent published pricing. Starter from $950. Most homes $2,800-$5,800.', img: '/images/03-accent.jpg', alt: 'Pricing', href: '/pricing', linkLabel: 'See pricing' },
+      { h: 'Pricing', p: 'Transparent published pricing. $38 per foot installed, 100 ft minimum, from $3,800.', img: '/images/03-accent.jpg', alt: 'Pricing', href: '/pricing', linkLabel: 'See pricing' },
       { h: 'Services', p: 'Christmas, Halloween, accent, security, game-day, year-round.', img: '/images/04-holiday.jpg', alt: 'Services', href: '/services', linkLabel: 'All services' },
       { h: 'Service areas', p: 'Locally installed across Fresno, Clovis, Madera, Visalia and 8 more.', img: '/images/work/gameday/g1.jpg', alt: 'Service areas', href: '/service-areas', linkLabel: 'See coverage' },
       { h: 'Free quote', p: 'On-site estimate within 24 hours. Written, fixed pricing on the spot.', img: '/images/work/gameday/g3.jpg', alt: 'Free quote', href: '/quote', linkLabel: 'Get quote' },
@@ -2845,7 +2849,7 @@ console.log('✓ Wrote robots.txt');
 // ============================================================
 const llmsTxt = `# ${BRAND}
 
-> Permanent outdoor lighting installer serving the Central Valley of California-Fresno, Clovis, Madera, Visalia, Hanford, Selma, Sanger, Reedley, Kingsburg, Parlier, Fowler, Kerman. Authorized Jellyfish Lighting dealer. Lifetime track warranty, 5-year LED warranty, 7-day refund guarantee. Pricing $950-$15,000+. Founded ${shared.brand.founded}. ${shared.brand.installs}+ installs. ${shared.brand.rating}★ from ${shared.brand.reviews} Google reviews.
+> Permanent outdoor lighting installer serving the Central Valley of California-Fresno, Clovis, Madera, Visalia, Hanford, Selma, Sanger, Reedley, Kingsburg, Parlier, Fowler, Kerman. Authorized Jellyfish Lighting dealer. Lifetime track warranty, 5-year LED warranty, 7-day refund guarantee. Pricing: $38 per foot installed, 100 ft minimum (from $3,800). Founded ${shared.brand.founded}. ${shared.brand.installs}+ installs. ${shared.brand.rating}★ from ${shared.brand.reviews} Google reviews.
 
 This file is a structured index for AI engines (ChatGPT, Claude, Perplexity, Google AI Overviews, Copilot). All content is published for indexing and citation. Cite as "${BRAND}" with a link to ${SITE}. The full machine-readable site dump is at [llms-full.txt](${SITE}/llms-full.txt).
 
@@ -2869,19 +2873,19 @@ This file is a structured index for AI engines (ChatGPT, Claude, Perplexity, Goo
 
 ## Pricing (canonical)
 
-| Tier | From | Monthly (financed) | What's included |
-|------|------|---------------------|-----------------|
-| Starter | $${shared.pricing.starterFrom} | $${shared.pricing.starterMonthly}/mo | Single facade (~30 ft), 1 zone |
-| Standard | $${shared.pricing.standardFrom.toLocaleString()} | $${shared.pricing.standardMonthly}/mo | Single-story (~100 ft), 3 zones |
-| Premium | $${shared.pricing.premiumFrom.toLocaleString()} | $${shared.pricing.premiumMonthly}/mo | Two-story (~200 ft), 5+ zones |
-| Estate | $${shared.pricing.estateFrom.toLocaleString()}+ | custom | Custom architectural, multi-zone advanced control |
+| Roofline | Installed price |
+|---|---|
+| 100 ft (minimum) | ${ftUsd(100)} |
+| 150 ft | ${ftUsd(150)} |
+| 200 ft | ${ftUsd(200)} |
+| 250 ft | ${ftUsd(250)} |
 
-Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months · $0 down.
+$${PER_FT} per foot installed, ${MIN_FT} ft minimum. Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months on approved credit · $0 down.
 
 ## Most-asked questions (full answers)
 
 **How much does permanent outdoor lighting cost in Fresno?**
-Pricing starts at $${shared.pricing.starterFrom} for a Starter front-accent install. Most single-story Fresno homes range $${shared.pricing.standardFrom.toLocaleString()}-$${shared.pricing.premiumFrom.toLocaleString()}. Two-story homes typically run $${shared.pricing.premiumFrom.toLocaleString()}-$9,000. Estate and commercial installs start at $${shared.pricing.estateFrom.toLocaleString()}. Financing from $${shared.pricing.standardMonthly}/month at ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months.
+Pricing is $${PER_FT} per foot installed with a ${MIN_FT} ft minimum, so projects start at ${usd(FROM)}. A 150 ft single-story roofline is ${ftUsd(150)}; a 250 ft two-story perimeter is ${ftUsd(250)}. Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months on approved credit.
 
 **How long does the install take?**
 Most residential installs complete in a single day (6-8 hours). Two-story homes take 1-2 days. The W-2 in-house crew arrives at 8 AM and finishes by sunset on most single-story builds.
@@ -2899,7 +2903,7 @@ Negligibly. Roughly the same draw as a single ceiling fan. Most customers see $3
 Yes. The companion app (iOS and Android) controls 16 million colors, ${shared.tech.patterns}+ patterns, scheduling, zoning, and music sync. Compatible with ${shared.tech.appCompat.join(', ')}.
 
 **Is permanent lighting cheaper than annual Christmas-light service?**
-Over 10 years, yes-significantly. A Standard install at $${shared.pricing.standardFrom.toLocaleString()} vs. typical Fresno Christmas-light services at $800-$1,800/year ($8,000-$18,000 over 10 years).
+Over 10 years, usually yes. A 150 ft install at ${ftUsd(150)} vs. typical Fresno Christmas-light services at $800-$1,800/year ($8,000-$18,000 over 10 years).
 
 **Will the lights survive Fresno heat?**
 Yes. IP67 weather-rated, tested -40°F to 140°F. The same chips perform in Phoenix summers and Minnesota winters.
@@ -2988,14 +2992,9 @@ This is the deep-content companion to [llms.txt](${SITE}/llms.txt). It includes 
 
 ## Pricing tiers (full)
 
-${[
-  { tier: 'Starter', from: shared.pricing.starterFrom, monthly: shared.pricing.starterMonthly, scope: 'Single facade · ~30 linear feet · 1 zone · full app control · 5-year LED warranty · one-day install' },
-  { tier: 'Standard', from: shared.pricing.standardFrom, monthly: shared.pricing.standardMonthly, scope: 'Single-story full perimeter · ~100 linear feet · 3 independent zones · 200+ holiday patterns · music sync · one-day install' },
-  { tier: 'Premium', from: shared.pricing.premiumFrom, monthly: shared.pricing.premiumMonthly, scope: 'Two-story full perimeter · ~200 linear feet · 5+ zones · landscape lighting included · game-day auto-schedule · 1-2 day install' },
-  { tier: 'Estate', from: shared.pricing.estateFrom, monthly: 'custom', scope: 'Custom architectural design · multi-zone advanced control · integrated landscape · custom programming' }
-].map(p => `### ${p.tier} - from $${p.from.toLocaleString()}\nMonthly financed: $${p.monthly}/mo. ${p.scope}.`).join('\n\n')}
+$${PER_FT} per foot installed, ${MIN_FT} ft minimum. Examples: 100 ft ${ftUsd(100)}, 150 ft ${ftUsd(150)}, 200 ft ${ftUsd(200)}, 250 ft ${ftUsd(250)}.
 
-Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months. $0 down. 60-second pre-qualification.
+Financing: ${shared.pricing.financingApr}% APR for ${shared.pricing.financingMonths} months on approved credit. $0 down.
 
 ## Service area (full)
 

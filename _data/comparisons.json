@@ -43,7 +43,7 @@
         },
         {
           "feature": "Pricing transparency",
-          "us": "Published from $950",
+          "us": "Published: $38/ft, 100 ft minimum",
           "them": "Quote-only",
           "winner": "us"
         },
@@ -303,7 +303,7 @@
       "metaDesc": "Govee H7028 / Outdoor Pro DIY lights compared to professionally installed Jellyfish RGBIC-RD from Twilight Zone in Fresno County.",
       "primaryKw": "govee vs jellyfish",
       "lead": "Govee is a DIY product. Jellyfish (installed) is a permanent system. They're not the same category-but homeowners weigh them, so let's lay it out.",
-      "verdict": "Govee is a $400 weekend project. Jellyfish is a $3k+ installed system that disappears during the day and lasts 50,000+ hours. Different jobs, different tools.",
+      "verdict": "Govee is a $400 weekend project. Jellyfish is an installed system, from $3,800, that disappears during the day and lasts 50,000+ hours. Different jobs, different tools.",
       "rows": [
         {
           "feature": "Installation",
@@ -337,14 +337,14 @@
         },
         {
           "feature": "Upfront cost",
-          "us": "From $950 installed",
+          "us": "From $3,800 installed",
           "them": "$300-$600 DIY",
           "winner": "them"
         },
         {
-          "feature": "5-year total cost",
-          "us": "Lower (no replacement)",
-          "them": "Higher (1-2 replacements)",
+          "feature": "Replacements over 5 years",
+          "us": "Covered by warranty",
+          "them": "1-2 replacements typical",
           "winner": "us"
         }
       ]
@@ -362,13 +362,13 @@
       "rows": [
         {
           "feature": "Year 1 cost",
-          "us": "$2,800 (one-time)",
+          "us": "$3,800 (one-time, 100 ft minimum)",
           "them": "$1,100 (recurring)",
           "winner": "them"
         },
         {
           "feature": "Year 5 cumulative",
-          "us": "$2,800",
+          "us": "$3,800",
           "them": "$5,500",
           "winner": "us"
         },
@@ -441,7 +441,7 @@
         },
         {
           "feature": "Cost installed",
-          "us": "From $950",
+          "us": "From $3,800",
           "them": "$50-$200 DIY",
           "winner": "them"
         }
@@ -484,7 +484,7 @@
         },
         {
           "feature": "Cost installed",
-          "us": "From $950",
+          "us": "From $3,800",
           "them": "$200-$600",
           "winner": "them"
         }
@@ -499,7 +499,7 @@
       "metaDesc": "Hardware-store rope light and LED tape kits compared to professionally installed Jellyfish permanent lighting from Twilight Zone in Fresno.",
       "primaryKw": "permanent lights vs rope light",
       "lead": "Rope light is for indoor accent or temporary outdoor use. Permanent track is engineered for 50,000+ hours outdoors. The gap is bigger than the price tag suggests.",
-      "verdict": "If it'll be up for one season, rope light is fine. If it stays up, permanent wins on cost-per-year by year two.",
+      "verdict": "If it'll be up for one season, rope light is fine. If it needs to stay up for years, permanent track is built for that and rope light isn't.",
       "rows": [
         {
           "feature": "Outdoor lifespan",
@@ -527,7 +527,7 @@
         },
         {
           "feature": "Cost",
-          "us": "From $950 installed",
+          "us": "From $3,800 installed",
           "them": "$80-$300 DIY",
           "winner": "them"
         }
@@ -546,7 +546,7 @@
       "rows": [
         {
           "feature": "Published pricing",
-          "us": "From $950, online",
+          "us": "$38/ft, 100 ft minimum, online",
           "them": "Quote only",
           "winner": "us"
         },
