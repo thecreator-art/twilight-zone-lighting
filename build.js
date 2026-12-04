@@ -3122,7 +3122,7 @@ console.log('✓ Wrote llms-full.txt');
 // Pixel in them in lockstep with the generated pages: strip any previous copy, re-insert.
 // lights/index.html is the hand-built Meta-ads landing page.
 ['index.html', '404.html', 'lights/index.html', 'lights/thank-you/index.html', 'careers/index.html', 'careers/thank-you/index.html',
-  ...['every-holiday', 'never-hang', 'zero-hassle', 'one-tap', 'drive-home', 'thank-you'].map(s => `go/${s}/index.html`)].forEach(file => {
+  ...['every-holiday', 'never-hang', 'zero-hassle', 'one-tap', 'jellyfish', 'drive-home', 'thank-you'].map(s => `go/${s}/index.html`)].forEach(file => {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) return;
   let html = fs.readFileSync(p, 'utf8')
@@ -3174,7 +3174,7 @@ console.log('✓ Wrote llms-full.txt');
       return row.replace(/<(td|th)\b([^>]*)>/g, (m, tag, attrs) => { const l = labels[i++]; if (tag !== 'td' || !l) return m; return '<td data-label="' + l + '"' + attrs.replace(/\s*data-label="[^"]*"/, '') + '>'; });
     }));
   });
-  const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (['.git', '.claude', 'node_modules', '.vercel'].includes(e.name)) continue; walk(p, out); } else if (e.name.endsWith('.html')) out.push(p); } return out; };
+  const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (['.git', '.claude', 'node_modules', '.vercel', 'ads'].includes(e.name)) continue; walk(p, out); } else if (e.name.endsWith('.html')) out.push(p); } return out; };
   let n = 0;
   for (const f of walk(ROOT)) {
     let html = fs.readFileSync(f, 'utf8');

@@ -9,6 +9,7 @@ const ANGLES = {
   'never-hang': { h1: 'Never hang Christmas lights <em>again.</em>', hero: 'home-warm', alt: 'A home at dusk with warm white permanent lights along the roofline', first: '' },
   'zero-hassle': { h1: '$0 annual hanging <em>hassle.</em>', hero: 'home-two-story', alt: 'A two story home with permanent white lights on every roofline', first: '' },
   'one-tap': { h1: 'One tap. <em>Any color.</em>', hero: 'home-dusk', alt: 'A single story home at night with color permanent lights under the eaves', first: '' },
+  'jellyfish': { h1: 'Real JellyFish lights. <em>Not Govee.</em>', hero: 'home-two-story', alt: 'A two story home with permanent white lights on every roofline', first: '' },
   'drive-home': { h1: 'Be the house people notice <em>driving home.</em>', hero: 'home-white', alt: 'A home at dusk with white permanent lights on the peaks and eaves', first: '' },
 };
 
@@ -21,7 +22,7 @@ const page = (slug, a) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${a.h1.replace(/<[^>]+>/g, '')} | Twilight Zone Permanent Lighting</title>
-<meta name="description" content="Permanent roofline lighting installed in one day in Fresno and Clovis. Get a free on site quote. ${LIC}.">
+<meta name="description" content="Genuine JellyFish permanent lights, installed by our crew in Fresno, Clovis and Madera. $38 per foot, 100 ft minimum. ${LIC}.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -49,12 +50,13 @@ const page = (slug, a) => `<!doctype html>
   <div class="hero-copy">
     <a class="stars" href="#reviews"><b>5.0</b><span aria-hidden="true">★★★★★</span> 15 Google reviews</a>
     <h1>${a.h1}</h1>
-    <p class="sub">Permanent roofline lights, installed in one day. Fresno and Clovis.</p>
+    <p class="sub">Genuine JellyFish permanent lights, installed by our crew in one day.</p>
+    <p class="price"><b>$38 per foot installed</b> · 100 ft minimum</p>
   </div>
   <div class="card" id="quote">
     <form class="quiz" novalidate aria-label="Free quote">
       <div class="bar" aria-hidden="true"><i></i></div>
-      <p class="pn" aria-live="polite">Free quote · Step 1 of 5</p>
+      <p class="pn" aria-live="polite">Free quote · Step 1 of 6</p>
 
       <fieldset class="step" data-q="scope"><legend>What do you want lit?</legend>
         <div class="tiles pics">
@@ -71,6 +73,10 @@ const page = (slug, a) => `<!doctype html>
 
       <fieldset class="step" data-q="timeline" hidden><legend tabindex="-1">When do you want them on?</legend>
         <div class="tiles"><label><input type="radio" name="timeline" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="timeline" value="Within a month"><span>Within a month</span></label><label><input type="radio" name="timeline" value="Just getting pricing"><span>Just getting pricing</span></label></div>
+      </fieldset>
+
+      <fieldset class="step" data-q="budget" hidden><legend tabindex="-1">Installs are $38 per foot with a 100 ft minimum, so projects start around $3,800. Does that work for you?</legend>
+        <div class="tiles"><label><input type="radio" name="budget" value="Yes, that works"><span>Yes, that works</span></label><label><input type="radio" name="budget" value="Yes, with financing"><span>Yes, with financing</span></label><label><input type="radio" name="budget" value="More than I planned"><span>More than I planned</span></label></div>
       </fieldset>
 
       <div class="step" data-step="address" hidden>
@@ -94,6 +100,7 @@ const page = (slug, a) => `<!doctype html>
     </form>
   </div>
   <ul class="chips" aria-label="What every install includes">
+    <li>${ic('i-check')}Genuine JellyFish, not Govee</li>
     <li>${ic('i-check')}16M+ colors</li>
     <li>${ic('i-check')}Lifetime track warranty</li>
     <li>${ic('i-check')}7 day satisfaction guarantee</li>
@@ -109,6 +116,20 @@ const page = (slug, a) => `<!doctype html>
   <p class="cap">Real homes and our own crew in the Fresno area</p>
 </section>
 
+<section class="vs">
+  <h2>These are <em>not</em> Govee lights.</h2>
+  <p>Store kits are made for you to put up yourself. We install genuine JellyFish Lighting, put up by our own licensed crew and covered by our warranty.</p>
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Twilight Zone<span> (JellyFish)</span></th><th scope="col">Store kit<span> (do it yourself)</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Who puts it up</th><td>Our licensed crew, in one day</td><td>You, on your ladder</td></tr>
+      <tr><th scope="row">How it mounts</th><td>Track hidden under the eave, matched to your trim</td><td>Whatever you attach yourself</td></tr>
+      <tr><th scope="row">Warranty</th><td>Lifetime on the track, 5 years on LEDs and labor</td><td>The kit maker's warranty, no install labor</td></tr>
+      <tr><th scope="row">If something stops working</th><td>Call our Clovis crew at (559) 203-7700</td><td>Contact the kit maker</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="day">
   ${pic('track-day', 'Close view of the light track tucked under a white eave in daylight', 'loading="lazy" width="900" height="1200"')}
   <div><h2>By day, you barely <em>see it.</em></h2><p>The track tucks under your eave and matches your trim.</p></div>
@@ -121,7 +142,7 @@ const page = (slug, a) => `<!doctype html>
     <li>${ic('i-phone')}<b>16M+ colors from your phone</b><span>Christmas, Halloween, game day, warm white. 200+ presets.</span></li>
     <li>${ic('i-shield')}<b>Lifetime track warranty</b><span>Plus 5 years on LEDs and labor.</span></li>
     <li>${ic('i-check')}<b>7 day satisfaction guarantee</b><span>Not happy in the first 7 days? We pull it and refund you in full.</span></li>
-    <li>${ic('i-quote')}<b>Free on site quote</b><span>From $950. Most homes run $2,800 to $5,800.</span></li>
+    <li>${ic('i-quote')}<b>$38 per foot installed</b><span>100 ft minimum. Your written price comes at the free on site quote.</span></li>
   </ul>
   <a class="btn js-quote" href="#quote">Get my free quote ${ic('i-arrow')}</a>
 </section>
@@ -147,7 +168,8 @@ const page = (slug, a) => `<!doctype html>
 
 <section class="faq">
   <h2>Quick <em>answers</em></h2>
-  <details><summary>What does it cost?</summary><p>Installs start at $950. Most homes run $2,800 to $5,800, depending on the feet of roofline. You get a written price at the on site quote.</p></details>
+  <details><summary>What does it cost?</summary><p>$38 per foot installed, with a 100 ft minimum, so projects start around $3,800. We measure your roofline at the free on site quote and give you a written price.</p></details>
+  <details><summary>Is this Govee?</summary><p>No. We install genuine JellyFish Lighting. Our own crew puts it up in a track matched to your trim, and it is covered by a lifetime track warranty plus 5 years on LEDs and labor.</p></details>
   <details><summary>How long does the install take?</summary><p>Most homes are done in one day.</p></details>
   <details><summary>Where do you work?</summary><p>Fresno, Clovis and nearby Central Valley towns. Enter your address above and we will confirm.</p></details>
   <details><summary>What is included?</summary><p>Track color matched to your trim, the lights, the controller, the phone app with 16M+ colors and 200+ presets, a lifetime warranty on the track and 5 years on LEDs and labor.</p></details>

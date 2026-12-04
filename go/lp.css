@@ -124,4 +124,17 @@ section{padding:52px 16px 0}
 .marquee .track picture{flex:0 0 auto;width:min(72vw,340px);max-width:none;margin-right:10px}
 .marquee:hover .track,.marquee:active .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
+/* pricing line + not-Govee comparison */
+.price{margin-top:10px;display:inline-block;padding:7px 12px;border-radius:100px;background:rgba(168,85,247,.16);border:1px solid rgba(192,132,252,.45);font-size:14.5px;color:#f3e8ff}
+.price b{color:#fff}
+.chips li:first-child{grid-column:1/-1;justify-content:center;background:rgba(168,85,247,.14);border-color:rgba(192,132,252,.45)}
+.vs p{margin-top:10px;color:var(--soft)}
+.vs table{width:100%;margin-top:18px;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.35;table-layout:fixed}
+.vs th,.vs td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vs thead th{font:600 13px/1.2 var(--sans);color:#fff}.vs thead th span{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.vs thead th:nth-child(2),.vs tbody td:nth-child(2){background:rgba(168,85,247,.12)}
+.vs thead th:nth-child(2){border-radius:12px 12px 0 0}
+.vs tbody th{font-weight:600;color:var(--soft);width:30%}
+.vs tbody td:last-child{color:var(--mute)}
+@media (min-width:900px){.vs{max-width:900px;margin:0 auto}.vs table{font-size:15.5px}.vs th,.vs td{padding:14px 16px}}
 @media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee .track{animation:none}}

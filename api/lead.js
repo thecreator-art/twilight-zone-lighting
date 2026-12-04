@@ -58,6 +58,7 @@ export default async function handler(req) {
     zip: (payload.zip || '').toString().trim().slice(0, 16),
     name: (payload.name || '').toString().trim().slice(0, 120),
     timeline: (payload.timeline || '').toString().trim().slice(0, 60),
+    budget: (payload.budget || '').toString().trim().slice(0, 60),
     scope: (payload.scope || '').toString().trim().slice(0, 60),
     stories: (payload.stories || '').toString().trim().slice(0, 40),
     service_area: (payload.service_area || '').toString().trim().slice(0, 80),

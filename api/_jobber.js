@@ -75,6 +75,7 @@ function noteFor(lead) {
     lead.scope && 'Wants: ' + lead.scope,
     lead.stories && 'Home: ' + lead.stories,
     lead.timeline && 'Timeline: ' + lead.timeline,
+    lead.budget && 'Budget ($38/ft, 100 ft min): ' + lead.budget,
     [lead.address, lead.city, lead.state, lead.zip].filter(Boolean).length && 'Address: ' + [lead.address, lead.city, lead.state, lead.zip].filter(Boolean).join(', '),
     'Phone: ' + lead.phone,
     lead.email && 'Email: ' + lead.email,

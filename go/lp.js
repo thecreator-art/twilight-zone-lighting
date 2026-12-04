@@ -57,7 +57,7 @@
     e.preventDefault();
     if (go.disabled) return;
     if (idx !== last) return;
-    var miss = ['scope', 'stories', 'timeline'].filter(function (q) { return !pick(q); });
+    var miss = ['scope', 'stories', 'timeline', 'budget'].filter(function (q) { return !pick(q); });
     if (miss.length) { show(steps.indexOf(form.querySelector('[data-q="' + miss[0] + '"]')), true); return; }
     if (!addressOK()) { show(last - 1, false); err.hidden = false; return; }
     var f = form.elements, bad = [];
@@ -74,13 +74,13 @@
     var lead = {
       source: 'meta-go-' + angle, name: name, firstName: first, lastName: parts.slice(1).join(' '),
       phone: val('phone'), email: val('email'), address: val('address'), city: val('city'), state: 'CA', zip: val('zip'),
-      timeline: pick('timeline'), scope: pick('scope'), stories: pick('stories'), service_area: area,
+      timeline: pick('timeline'), budget: pick('budget'), scope: pick('scope'), stories: pick('stories'), service_area: area,
       page: location.href.split('#')[0].slice(0, 300), referrer: d.referrer.slice(0, 300), eventId: eventId, attribution: A.fields
     };
     Object.keys(A.params).forEach(function (k) { if (!lead[k]) lead[k] = A.params[k]; });
     var mail = { access_key: W3_KEY, from_name: 'Vaultio', subject: 'New Lead: Twilight Zone Permanent Lighting (' + first + ')',
       'Name': name, 'Phone': lead.phone, 'Email': lead.email, 'Address': lead.address + ', ' + lead.city + ', CA ' + lead.zip,
-      'Wants lit': lead.scope, 'Home': lead.stories, 'Timing': lead.timeline, 'Service area': area, 'Form': 'Ad landing page: ' + angle };
+      'Wants lit': lead.scope, 'Home': lead.stories, 'Timing': lead.timeline, 'Budget ($38/ft, 100 ft min)': lead.budget, 'Service area': area, 'Form': 'Ad landing page: ' + angle };
     Object.keys(A.fields).forEach(function (k) { mail[k] = A.fields[k]; });
     Object.keys(A.params).forEach(function (k) { mail[k] = A.params[k]; });
 
@@ -88,7 +88,7 @@
     var post = function (url, body) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).catch(function () { return null; }); };
     Promise.all([post('https://api.web3forms.com/submit', mail).then(function (r) { return !!(r && r.success); }), post('/api/lead', lead).then(function (r) { return !!(r && r.ok && r.queued); })]).then(function (ok) {
       if (ok[0] || ok[1]) {
-        if (inArea(lead.zip)) track('QualifiedLead', { angle: angle });
+        if (inArea(lead.zip) && lead.budget !== 'More than I planned') track('QualifiedLead', { angle: angle });
         var handed = false;
         try { sessionStorage.setItem('tz_lead', JSON.stringify({ first: first, eventId: eventId, src: 'meta-go-' + angle, timeline: lead.timeline, fired: 0 })); handed = true; } catch (x) {}
         if (!handed && W.fbq) fbq('track', 'Lead', { content_name: 'meta-go-' + angle }, { eventID: eventId });
