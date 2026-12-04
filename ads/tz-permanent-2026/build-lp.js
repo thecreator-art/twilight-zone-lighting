@@ -41,6 +41,7 @@ const page = (slug, a) => `<!doctype html>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
 </svg>
 
@@ -48,6 +49,7 @@ const page = (slug, a) => `<!doctype html>
   <div class="hero-img">${pic(a.hero, a.alt, 'width="1300" height="975" fetchpriority="high"')}</div>
   <img class="logo" src="/lights/media/logo-240.png" width="240" height="160" alt="Twilight Zone Permanent Lighting">
   <div class="hero-copy">
+    <p class="notgovee"><b>NOT GOVEE.</b> Genuine JellyFish Lighting, installed by pros.</p>
     <a class="stars" href="#reviews"><b>5.0</b><span aria-hidden="true">★★★★★</span> 15 Google reviews</a>
     <h1>${a.h1}</h1>
     <p class="sub">Genuine JellyFish permanent lights, installed by our crew in one day.</p>
@@ -117,17 +119,20 @@ const page = (slug, a) => `<!doctype html>
 </section>
 
 <section class="vs">
-  <h2>These are <em>not</em> Govee lights.</h2>
-  <p>Store kits are made for you to put up yourself. We install genuine JellyFish Lighting, put up by our own licensed crew and covered by our warranty.</p>
+  <p class="kicker"><b>Not Govee.</b> Not a store kit.</p>
+  <h2>The upgrade from <em>store kit lights.</em></h2>
+  <p>Store kits are made for you to put up yourself. We install genuine <b>JellyFish Lighting</b>, a professional system put up by our own licensed crew and backed by us for years.</p>
   <table>
-    <thead><tr><th scope="col"></th><th scope="col">Twilight Zone<span> (JellyFish)</span></th><th scope="col">Store kit<span> (do it yourself)</span></th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Twilight Zone<span> (JellyFish)</span></th><th scope="col">Store kit<span> (like Govee)</span></th></tr></thead>
     <tbody>
-      <tr><th scope="row">Who puts it up</th><td>Our licensed crew, in one day</td><td>You, on your ladder</td></tr>
-      <tr><th scope="row">How it mounts</th><td>Track hidden under the eave, matched to your trim</td><td>Whatever you attach yourself</td></tr>
-      <tr><th scope="row">Warranty</th><td>Lifetime on the track, 5 years on LEDs and labor</td><td>The kit maker's warranty, no install labor</td></tr>
-      <tr><th scope="row">If something stops working</th><td>Call our Clovis crew at (559) 203-7700</td><td>Contact the kit maker</td></tr>
+      <tr><th scope="row">Who puts it up</th><td>${ic('i-check')}Our licensed crew, in one day</td><td>${ic('i-x')}You, on your ladder</td></tr>
+      <tr><th scope="row">How it looks by day</th><td>${ic('i-check')}Track hidden under the eave, matched to your trim</td><td>${ic('i-x')}Whatever you attach yourself</td></tr>
+      <tr><th scope="row">Warranty</th><td>${ic('i-check')}Lifetime on the track, 5 years on LEDs and labor</td><td>${ic('i-x')}The kit maker's warranty, no install labor</td></tr>
+      <tr><th scope="row">Not happy?</th><td>${ic('i-check')}7 days to have it pulled and refunded in full</td><td>${ic('i-x')}Take it down and ship it back yourself</td></tr>
+      <tr><th scope="row">Something stops working</th><td>${ic('i-check')}Call our Clovis crew at (559) 203-7700</td><td>${ic('i-x')}Contact the kit maker</td></tr>
     </tbody>
   </table>
+  <a class="btn js-quote" href="#quote">Get my JellyFish quote ${ic('i-arrow')}</a>
 </section>
 
 <section class="day">
